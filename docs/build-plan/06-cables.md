@@ -267,15 +267,16 @@ What is left covers remaking the longest wire of each colour once.
 6. Push the contact into a loose housing. It has to snap over the spring. Take it out again by pressing the spring down with a thin blade. Then, with the inverter off and nothing on its wires, push an empty red housing onto a red contact pair of the inverter and an empty black one onto a black: each goes on without force. MEAN WELL names these housings, but nobody has tried them yet. Doesn't fit: stop, and don't make or order C13 and C14. <!-- src: NTS-400P-SPEC 2026-03-26 p. 6: mating housing 1327 or equivalent; harness 1936 -->
 7. Measure how well the Powerpole crimp conducts, before you pull it. <!-- src: harness 1931: strands coarser than Anderson's class K can hold the pull and still make a poor contact -->
    - On piece 2, cut away two 5 mm rings of insulation, without nicking a strand. Their middles are 50 mm and 100 mm behind the contact's wings.
-   - Supply off. Clip one lead to the front of the contact and the other to the ring. Supply on, **10 A**.
+   - Supply off. Clip one lead to the front of the contact and the other to the ring. Supply still off: read the zero in both places below. Supply on, **5 A**.
    - Reading A: from the contact's metal just in front of the wings to the first window. `____ mV`
-   - Reading B: from the first window to the second. That is 50 mm of plain wire, about 1.6 mV. `____ mV` <!-- calc: 3.28 mohm/m x 0.05 m x 10 A = 1.64 mV -->
+   - Reading B: from the first window to the second. That is 50 mm of plain wire, about 0.8 mV. `____ mV` <!-- calc: 3.28 mohm/m x 0.05 m x 5 A = 0.82 mV -->
+   - Three readings of each, less the zero. Take the averages.
    - Supply off.
 8. Pull both pieces to **36.5 kg**.
 
-**Check:** A is at most **1 mV** more than B. ⚠️ That limit is ours: it means 0.1 mΩ, about 0.04 W in the crimp at 20.5 A, as much as 30 mm of the wire itself makes. <!-- calc: 1 mV / 10 A = 0.1 mohm; x 20.5^2 = 0.042 W; wire 3.28 mohm/m x 20.5^2 = 1.38 W/m, so 30 mm --> Both pieces hold 356 N. The contact snaps in and stays when you tug. ⚠️ For the Powerpole contact the 356 N is **borrowed** from the 10 AWG push-on. The drawing asks for a pull test and gives no force, and we have no figure from Anderson. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
+**Check:** A is at most **0.3 mV** more than B. Between 0.3 and 0.5 mV: measure once more, the meter's steps are too coarse to tell. **Over 0.5 mV fails.** ⚠️ That limit is ours: it means 0.1 mΩ, about 0.04 W in the crimp at 20.5 A, as much as 30 mm of the wire itself makes. <!-- calc: 0.5 mV / 5 A = 0.1 mohm; x 20.5^2 = 0.042 W; wire 3.28 mohm/m x 20.5^2 = 1.38 W/m, so 30 mm --> Both pieces hold 356 N. The contact snaps in and stays when you tug. ⚠️ For the Powerpole contact the 356 N is **borrowed** from the 10 AWG push-on. The drawing asks for a pull test and gives no force, and we have no figure from Anderson. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
 **If it's wrong:** the contact won't snap: the crimp is too wide or bent. Straighten it, or remake with a spare contact. Two are left after this one.
-**Stop if:** the Powerpole crimp slips below 36.5 kg (the borrowed figure), or A stays more than 1 mV above B on a second sample. Our wire has thicker strands than Anderson names for this contact, so this sample decides whether it can be used. <!-- src: Anderson DS-PP15/45 rev C4.3 p. 1: class K or smaller; CNC Tech 1332-10 is 41 x 26 AWG, harness 1929 --> C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A --> Then a cable shop has to make both, or a whole spool of finer wire is needed (from CAD 258), and either takes days. So do this sample as soon as the wire and the tool are here, never on the build night. <!-- src: harness 1931, 1933 -->
+**Stop if:** the Powerpole crimp slips below 36.5 kg (the borrowed figure), or A stays more than 0.5 mV above B on a second sample. Our wire has thicker strands than Anderson names for this contact, so this sample decides whether it can be used. <!-- src: Anderson DS-PP15/45 rev C4.3 p. 1: class K or smaller; CNC Tech 1332-10 is 41 x 26 AWG, harness 1929 --> C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A --> Then a cable shop has to make both, or a whole spool of finer wire is needed (from CAD 258), and either takes days. So do this sample as soon as the wire and the tool are here, never on the build night. <!-- src: harness 1931, 1933 -->
 
 # Before README step 0
 
@@ -349,7 +350,7 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 # At the bench
 
 ### 6.9 C15: the charger end of the mains lead
-*README 0a · 50 min · live: 500 V DC from the insulation tester between the tied L and N and the earth wire, during instruction 10 only*
+*README 0a · 50 min · live: nothing*
 
 **Why:** this end goes into the charger at README step 2 and stays there for good, so it is made and tested first. The inlet goes on the other end in 6.26, still at the bench. <!-- src: README steps 0a and 2 -->
 
@@ -358,7 +359,7 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 - 18 AWG black, white and green/yellow (from 6.1)
 - heat-shrink Q5-3X-3/8 (from 6.1)
 
-**Tools:** stripper; screwdriver for the plug; heat gun; rule; 2 L bottle; meter; 500 V DC insulation tester that reads at least 100 MΩ (not ordered yet)
+**Tools:** stripper; screwdriver for the plug; heat gun; rule; 2 L bottle; meter
 
 1. Cut 360 mm black, 360 mm white, 470 mm green/yellow.
 2. Slide the plug's cover and cord clamp over the three wires, in the order they sit on the plug.
@@ -369,12 +370,12 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 7. Set the cord to leave sideways. In the charger it has to point at the +y wall. Try it on the charger, unplugged from everything, before you close the cover. <!-- src: sheet C15; README step 2 -->
 8. Move the heat-shrink under the cord clamp, so its end is 3 mm or less outside the cord hole. Shrink it, close the clamp and the cover, and hang 2.1 kg on the jacket for 10 s. <!-- src: sheet C15 -->
 9. Measure continuity from each slot to all three wires.
-10. Twist the free black and white ends together and clip the tester's + lead on them, the - lead on green/yellow. Lay the cable on dry wood, hands off, and test at **500 V DC**. **Never test between L and N.** Let the tester discharge before you touch the ends.
+10. The meter check of 3.6: twist the free black and white ends together, one probe on them, the other on green/yellow. Lay the cable on dry wood. Both ways round, and bend the cable at the plug while you read.
 11. Label both ends **A1 AC IN 120V**. Measure from the stripped tips and mark black and white at **350 mm** and green/yellow at **460 mm** with a pen. 6.26 and 6.28 trim to these marks. Put Kapton over each bare end, one by one, and coil them.
 
-**Check:** each slot reads 0.1 Ω or less to its own wire and open to the other two. L and N together to earth: 100 MΩ or more. From the stripped tips, L and N are at least 350 mm and earth at least 460 mm. <!-- src: sheet C15; README step 0a -->
-**If it's wrong:** a slot goes to the wrong wire: open the plug and swap it. Under 100 MΩ: look for a stray strand under the clamp or a cut in the insulation, dry it and test again.
-**Stop if:** the plug has no L and N letters, or the insulation stays under 100 MΩ. Don't put it in the charger.
+**Check:** each slot reads 0.1 Ω or less to its own wire and open to the other two. L and N together to earth: open, both ways. From the stripped tips, L and N are at least 350 mm and earth at least 460 mm. <!-- src: sheet C15; README step 0a -->
+**If it's wrong:** a slot goes to the wrong wire: open the plug and swap it. Any steady number to earth: look for a stray strand under the clamp or a cut in the insulation, dry it and test again.
+**Stop if:** the plug has no L and N letters, or L and N to earth isn't open. Don't put it in the charger.
 
 ![C13 plug, wired, with the jacket under the cord clamp](fig/06_c15_plug.png)
 
@@ -744,7 +745,7 @@ Pin 1 is **bottom right**. The numbers run right to left, bottom row first. Go b
 **Right way round:** ribs and a lock let the plug in only one way. Never force it: backwards, it puts 120 V on the inverter's case and the pack. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 4 -->
 **Stop if:** any wire is in position 2, 3 or 5, or the plug needs force.
 
-The plug stays off the inverter until the last mains test at the lid is done. The inverter's surge parts would conduct at 500 V. <!-- src: sheets C15, C17 -->
+The plug stays off the inverter until the last mains test at the lid is done. Plugged in, the inverter's own parts would falsify the readings. <!-- src: sheets C15, C17 -->
 
 ### 6.23 C01: the shunt cable you already have
 *README 14 · 15 min · live: nothing*
@@ -1033,13 +1034,14 @@ These three steps used to be done over the open pack. Now every joint of the lid
 7. When cold, hang 2.1 kg on each wire for 10 s.
 8. Shrink the two sleeves over the L and N lugs and joints.
 9. Tie C16's three leads together about **20 mm** below the lugs. <!-- src: README steps 0a and 17 -->
+10. The meter check of 3.6 on the finished piece: L and N lugs joined, against the ring. Both ways round, and bend the leads while you read: `reading ____`
 
 **Check:** at C16's plug: position 6 to the L lug, 4 to the N lug, 1 to the G lug and to the ring, each 0.1 Ω or less and open to the other two. The outlet has shutters, so a probe in a slot reads open on a good one. Measure at the lugs. <!-- src: README step 17 (g) -->
 **If it's wrong:** both earth wires don't fit in the G lug: wrap the second one round the outside of the lug, at least half a turn, and solder both. Then pull each on its own.
 **Stop if:** L or N reads anything but open to G.
 
 ### 6.28 C15's earth ring, and the last test of the finished mains lead
-*README 0a · 30 min · live: 500 V DC from the insulation tester between the tied L and N and the earth rings, during instruction 6 only*
+*README 0a · 30 min · live: nothing*
 
 **Why:** this ring is the charger's only earth. The test is the last one with both ends of the lead in your hands: after 9.20 its plug is inside the charger.
 
@@ -1047,16 +1049,16 @@ These three steps used to be done over the open pack. Now every joint of the lid
 - [W2] ×1 ring M4, red, PN18-8R-C (DigiKey)
 - C15 with the inlet on it (from 6.26)
 
-**Tools:** crimper, red nest; stripper; rule; 4 L jug; meter; 500 V DC insulation tester that reads at least 100 MΩ (not ordered yet)
+**Tools:** crimper, red nest; stripper; rule; 4 L jug; meter
 
 1. Trim C15's green/yellow for **460 mm** (+10/-0) from the stripped tip in the plug to the ring's hole centre. The pen mark from 6.9 is at 460 mm. <!-- src: README step 17; sheet C15 -->
 2. Strip 6 mm and crimp the PN18-8R-C, red nest. Label it **PE CHARGER**.
 3. Hang 4.1 kg on it for 10 s. <!-- src: sheet C17, 40 N per lead at the lid stud -->
 4. Meter from each slot of the C13 plug to the inlet: L slot to the L pin only, N slot to the N pin only.
 5. C13 earth slot to the ring PE CHARGER. The inlet's earth pin to the ring PE INLET. The two rings don't meet yet, so earth slot to earth pin reads open.
-6. Clip the two rings together and the tester's - lead on them. Join the inlet's L and N pins and clip the + lead there. Lay the cable on dry wood, hands off, and test at **500 V DC**. **Never test between L and N.** Let the tester discharge before you touch anything. Write it down: `reading ____` MΩ.
+6. The meter check of 3.6: clip the two rings together, one probe on them. Join the inlet's L and N pins, the other probe there. Both ways round, and bend the cable at both ends while you read. Write down "open" or the number: `reading ____`.
 7. Take the clips off. Put Kapton round each ring and tape both flat to the inlet's body, so they can't swing.
 
-**Check:** each slot 0.1 Ω or less to its own pin or ring and open to every other one. L and N together to earth: 100 MΩ or more. The ring holds 40 N. C15's earth is longer than its black and white, so it goes taut last. <!-- src: README step 0a; sheet C15 -->
-**If it's wrong:** the ring slides: cut it off at the barrel and use the spare. The wire has 10 mm for that, not more. Under 100 MΩ: open the boots of 6.26, look for a stray strand or burnt insulation, dry it and test again.
-**Stop if:** a slot goes to a wrong pin, any wire moves at 40 N, or the insulation stays under 100 MΩ. Don't put it in the charger.
+**Check:** each slot 0.1 Ω or less to its own pin or ring and open to every other one. L and N together to earth: open, both ways. The ring holds 40 N. C15's earth is longer than its black and white, so it goes taut last. <!-- src: README step 0a; sheet C15 -->
+**If it's wrong:** the ring slides: cut it off at the barrel and use the spare. The wire has 10 mm for that, not more. Any steady number to earth: open the boots of 6.26, look for a stray strand or burnt insulation, dry it and test again.
+**Stop if:** a slot goes to a wrong pin, any wire moves at 40 N, or L and N to earth isn't open. Don't put it in the charger.

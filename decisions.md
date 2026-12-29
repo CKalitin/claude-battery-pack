@@ -3,6 +3,9 @@ Newest first. Each entry gives the date, his words, and what was done. Ellipses 
 
 ## 2026-12-29
 - **No new bench supply: every test must work at 5 A** (MB-56): "I'm not buying new power supply five amps must be enough". The Korad 10 A supply (CAD 317.43) is dropped; tests written for 10 A are rewritten for 5 A.
+- **No insulation tester** (MB-56): "Insulation tester. Holy shit, I don't think I need to do that. It's fine".
+  - What is lost: the early warning of a mains wire that nearly touches the case (damp flux, burnt insulation). Instead: an ohm check on 20 MΩ or higher, a look at every joint, mains to pack copper added (the 500 V test never covered it), and the pack's inlet only in a GFCI outlet, every time (build plan 3.6, 12.18, 13.7). A GFCI in the wall doesn't watch the inverter's outlet: there the slot-to-earth reading of 13.6 is repeated after every lid opening. Fresh reviewer, 29 Dec: accepted with these changes.
+- **Tools they own** (MB-56): hex keys, heat gun, wire stripper, multimeter, flux, Phillips bits, scissors, soldering iron, bench supply up to 5 A. No Powerpole crimper, no flush cutter (stripper's cutting edge or nail clippers instead). Paint marker dropped: any permanent marker.
 - **No email to Blue Sea about the main fuse's temperature limit** (MB-59): "Decision: B", which read "Don't send: the tests keep my guess of 85 °C for the block's plastic".
   - Blue Sea publishes no temperature limit for the 5189 fuse or the 5191 block. The temperature run keeps its stops: 100 °C on the metal joints, 85 °C on the block's plastic, both ours ⚠️.
 

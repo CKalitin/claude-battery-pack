@@ -190,7 +190,7 @@ One probe alone reads nothing, because of the shutters. Push both in together. H
 1. Contactor open. Outlet empty. Close.
 2. Listen: the inverter's hum or its fan. Smell for a minute at the front grill.
 3. Outlet, AC volts, both probes together: about 120 V. In saving mode the reading may jump about without a load. Then read it again with the lamp on. `____ V`
-4. Each slot against the earth hole. This inverter floats: expect about 60 V each. `____ V, ____ V` <!-- src: README 0a: L to FG and N to FG both near 60 V means floating -->
+4. Each slot against the earth hole. This inverter floats: expect about 60 V each, as in 8.3. `____ V, ____ V` **Repeat this line every time the lid has been open:** the wall's GFCI doesn't watch this side, and nothing else would show a wire on the case. <!-- src: README 0a: L to FG and N to FG both near 60 V means floating -->
 5. Page: current with the inverter running and no load. `____ A`. This is the pack's own draw.
 6. Open the contactor. The outlet falls to 0 V.
 7. Plug the lamp in, its switch off. Close, then switch the lamp on.
@@ -203,7 +203,7 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 **If it's wrong:**
 - Outlet dead, no fault: 13.5.
 - The pack opened itself with fault 23, or shows 22: **before you clear it or press again**, unplug the load and check the 50 A inverter fuse, 14.3. <!-- src: pc_live.c advice text -->
-- Slot against earth reads near 0 V on one side and 120 V on the other: neutral is joined to earth. Use the GFCI adaptor.
+- One slot reads near 0 V to earth and the other 120 V. **If 8.3 showed about 60 V each, a wire now touches the case: open the contactor, use nothing on the outlet, back to 12.16 and 12.18.** A GFCI adaptor would only hide it. If 8.3 already showed this, neutral is joined to earth inside the inverter: use the GFCI adaptor, and press its TEST with the lamp on. In saving mode the adaptor may drop out by itself ⚠️ not tried.
 
 **Stop if:** a tingle from the case or the lamp. Let go, then the button. If it does nothing, don't touch the lamp or the case again: go to 14.11. Afterwards back to the tests in 12.17 and 12.18.
 
@@ -214,7 +214,7 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 
 **Why it's its own step:** no switch in the pack turns this off. Only the cord does. <!-- src: README "To take the lid off later" -->
 
-**Have ready:** the wall cord (from 12.18), a wall outlet you can reach fast, on a circuit whose breaker you know. A GFCI outlet if there is one.
+**Have ready:** the wall cord (from 12.18), a wall outlet you can reach fast, on a circuit whose breaker you know. **It must be a GFCI outlet**, or have the GFCI adaptor in it: 3.6. No GFCI, no wall.
 
 **Before the cord goes in**
 
@@ -231,7 +231,7 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 
 **Any box outside its limit: stop, and don't plug in.** The polarity matters because this charger, turned round on a battery, blows a fuse inside itself. <!-- src: NPB-360-SPEC: reverse polarity, by internal fuse open -->
 
-1. SB175 empty. Outlet empty. Contactor open, board awake, page open.
+1. SB175 empty. Outlet empty. Contactor open, board awake, page open. At the GFCI outlet: press TEST, it clicks off; press RESET. Then AC volts from its narrow slot to its earth hole: about 120 V. `____ V` Not 120 V: it has no earth, use another outlet.
 2. Cord into the pack's **inlet** first. Then hands off the case.
 3. Push the plug into the wall. Stand to the side. Listen for 10 s, hand near the plug.
 4. Page: "AC present" or a charge that waits. **This is the last polarity check:** the board reads mains on the charger's plus wire. A charger with its wires swapped shows no mains. Then don't close: cord out. <!-- src: pin-check-AH section 4: C10 and C12 swapped, the sense wire reads no charger --> The charge **doesn't** start by itself with the contactor open. <!-- src: README 19: plugging in alone does nothing -->
@@ -388,7 +388,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 **Second person:** in the room. Strap and fuse stay live. They also hold the lid.
 
-**Tools:** torque wrench, taped deep sockets 13 mm and 10 mm, Kapton, paint pen.
+**Tools:** torque wrench, taped deep sockets 13 mm and 10 mm, Kapton, permanent marker.
 
 1. Open the pack as in 14.1, lines 1 to 9. **Leave the strap in and J1 in**, because you only tighten.
 2. One nut at a time. Uncover it, tighten it, look at its stripe, cover it with new Kapton, then the next.

@@ -31,7 +31,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Lid screws (M3 into the wall clinch nuts, **PEM S-M3-0**, load pulls the nut into the wall) [joint:lid-screws] | M3 | torque-out 0.9 N·m (PEM S/CLS) | **0.4 N·m** | was 0.5 "generic"; same limit as the bond nuts. `fasteners17.py` checks this row |
 | Plate screws (M4 into the tapped body tabs) | M4 | – | **1.0 N·m** ⚠️ | see the 2026-12-03 audit note below (was 1.2) |
 
-**Order:** snug all nuts of a joint first, then torque; paint-mark; re-torque every copper joint after 24 h and after the first hot run. **PE bond joints:** no 24 h re-torque (the clinch-nut screws can't take a torque tool once the pack is filled, review-pebond2 M1): **repeat the ≥ 10 A bond test at 24 h** instead (powder coat creeping under a ring stack shows as resistance; enclosure.md).
+**Order:** snug all nuts of a joint first, then torque; paint-mark; re-torque every copper joint after 24 h and after the first hot run. **PE bond joints:** no 24 h re-torque (the clinch-nut screws can't take a torque tool once the pack is filled, review-pebond2 M1): **repeat the 5 A bond test at 24 h** instead (powder coat creeping under a ring stack shows as resistance; enclosure.md).
 **Unknowns that stop assembly:** none for the copper (24 Dec); the Eaton MRBF sheet is still to be re-read. Rows marked unknown are in the table.
 
 Sources: [Blue Sea 5191](https://www.bluesea.com/products/5191), [Blue Sea 2151](https://www.bluesea.com/products/2151), [EVE 105 Ah spec](https://cdn.shopify.com/s/files/1/0603/8283/8841/files/EVE-105Ah-Lithium-Iron-PhosphateLiFePO4-LFP-Battery-Cell-Product-Specification.pdf), GV14 Sensata p.3 and contactor-mounting.md. Web values came from search summaries, pages not opened ⚠️.

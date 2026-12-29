@@ -128,7 +128,7 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 **Have ready**
 - [M2] ×4 Nylon lock nut M6, new, for the rear ends (started by hand in 10.3)
 
-**Tools:** small torque screwdriver (0.1 to 1.2 N·m), large torque screwdriver (1 to 6 N·m), hex-to-square adaptor, 10 mm socket for 1/4 inch drive, 10 mm spanner, caliper, steel ruler of 300 mm or more, paint marker.
+**Tools:** small torque screwdriver (0.1 to 1.2 N·m), large torque screwdriver (1 to 6 N·m), hex-to-square adaptor, 10 mm socket for 1/4 inch drive, 10 mm spanner, caliper, steel ruler of 300 mm or more, permanent marker.
 
 **What you are measuring.** A nylon nut needs torque just to turn, even when it touches nothing. That is the running torque, R. It is different for every nut and can be up to 4.0 N·m when new. <!-- src: docs/maker-rules.md ROD row, Hobson DIN 985 sheet --> Only the torque above R presses on the cells. The clamp needs **1.0 N·m above R**, which gives 3.3 to 5.6 kN on the stack. EVE asks for 3 to 7 kN and allows at most 10 kN. <!-- src: README 0c; docs/maker-rules.md CELL preload row -->
 
@@ -307,7 +307,7 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 - [M1] ×4 Split washer M6 (Bolt Depot 4813)
 - The last 4 M6 nuts that came with the cells
 
-**Tools:** large torque screwdriver, adaptors, **deep** 10 mm socket (the nut sits up to 14 mm down its stud), taped; multimeter; paint marker; Kapton tape. Use the torque screwdriver here, not the long torque wrench: a 250 mm steel handle swinging over live studs is the accident you want to avoid. <!-- torque: README 0c 4 N·m; docs/torque.md row 1 names T3; wrench 10 in long: other-shops.md section 7 -->
+**Tools:** large torque screwdriver, adaptors, **deep** 10 mm socket (the nut sits up to 14 mm down its stud), taped; multimeter; permanent marker; Kapton tape. Use the torque screwdriver here, not the long torque wrench: a 250 mm steel handle swinging over live studs is the accident you want to avoid. <!-- torque: README 0c 4 N·m; docs/torque.md row 1 names T3; wrench 10 in long: other-shops.md section 7 -->
 
 1. Look at both flange bolts: threads up, Kapton whole over the heads.
 2. Wrap the raised end and the bolt of **both** bars in cardboard or film and tape. Only the flat part with the two cell holes stays bare. The bars can then no longer touch each other or a plate.
@@ -441,7 +441,7 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 **Have ready**
 - Nothing new
 
-**Tools:** both torque screwdrivers, taped; deep 10 mm socket, taped; 2 mm bit; multimeter; paint marker in a second colour if you have one.
+**Tools:** both torque screwdrivers, taped; deep 10 mm socket, taped; 2 mm bit; multimeter; permanent marker in a second colour if you have one.
 
 1. Read the four groups and the total before you touch anything. Compare with yesterday.
 
