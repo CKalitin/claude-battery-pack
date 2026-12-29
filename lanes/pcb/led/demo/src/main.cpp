@@ -1,5 +1,5 @@
 // LED board REV C demo on an ESP32-C6: fire, Pac-Man, Bad Apple, then again. The BOOT button jumps to the next one.
-// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Night Shift, 12 Battle, 13 Sand, 14 Starship), "b 120" brightness in %,
+// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Frog Jump, 12 Battle, 13 Sand, 14 Starship), "b 120" brightness in %,
 // "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "p 500" and "q 500"
 // the finger of the bottom and top player, 0 to 1000, "j 1" and "j 0" the button pressed and let go,
 // "w 1234" a line of wall in the sand puzzle, "l 3" its level, "g 0", "g 1", "g 2" stop, pour, clear (see sandLine),

@@ -1,4 +1,4 @@
-// Night Shift: a small robot hops up through a dark factory, one lane at a time. Drones run over it, coolant is crossed on moving platforms, laser gates open and close.
+// Frog Jump (Night Shift until 28 Dec 2026, so the names in here start with ns and night): a small frog hops up through a dark factory, one lane at a time. Drones run over it, coolant is crossed on moving platforms, laser gates open and close.
 // A cell is 3 x 3 LEDs: 7 columns, 11 lanes in view. x in 1/256 LED. Every moving thing is a function of the step count T, so the board's own player can look ahead.
 #pragma once
 enum { FLOOR_, DRONE, COOL, LASER };
@@ -23,7 +23,7 @@ static void laneMake() {
 }
 static int into(const Lane &l, int x, int T) { const int p = l.period * 256; int r = (x - l.off - l.v * T) % p; return r < 0 ? r + p : r; }    // how far x is past the start of the thing before it
 static int laser(const Lane &l, int T) { const int p = (T + l.off) % 130; return p < 26 ? 2 : p > 95 ? 1 : 0; }                              // 2 on, 1 about to
-static bool hurt(int n, int x, int T, int slack) {     // robot at x in lane n: is it hit
+static bool hurt(int n, int x, int T, int slack) {     // frog at x in lane n: is it hit
   const Lane &l = lane(n);
   if (l.type == DRONE) { const int r = into(l, x + slack, T); return r < l.w * 256 || r + CELL - 2 * slack > l.period * 256; }
   return l.type == LASER && laser(l, T) == 2;
@@ -76,7 +76,7 @@ static void nightTick(uint32_t now) {
   if (nsBump) nsBump--;
   if (nsTick) nsTick--;
   while (nsMade < nsLane + 16) laneMake();
-  const bool half = nsHop > HOP / 2; const float goal = 3 * nsLane - 2 + nsCreep;          // the robot's lane and the next one stay below the board's gaps
+  const bool half = nsHop > HOP / 2; const float goal = 3 * nsLane - 2 + nsCreep;          // the frog's lane and the next one stay below the board's gaps
   nsCam += (goal - nsCam) * 0.35f; if (nsGo) nsCreep += 0.008f;              // the view creeps on, so waiting for ever is no way out
   if (hurt(half ? nsFrom : nsLane, half ? nsFromX : nsX, nsT, 200) || (!nsHop && wet(nsLane, nsX, nsT, 0)) || nsCreep > 4) nsEnd = 2600 / TICK;
 }
@@ -100,6 +100,6 @@ static void nightDraw(uint32_t now) {
   const float f = nsHop ? 1 - (float)nsHop / HOP : 1; const float px = (nsFromX + (nsX - nsFromX) * f) / 256, pl = 3 * (nsFrom + (nsLane - nsFrom) * f) + (nsHop ? 1 : 0);
   const int nudge = nsBump > 8 && !nsHop, x = (int)lroundf(px) + (nudge ? (nsBumpD == 3) - (nsBumpD == 1) : 0), y = H - 1 - (int)lroundf(pl) + cam - (nudge ? (nsBumpD == 0) - (nsBumpD == 2) : 0);
   if (nsEnd) { const float t = 1 - nsEnd * TICK / 2600.0f; if (t < 0.35f) boom(x + 1, y - 1, t / 0.35f); return; }
-  for (int i = 0; i < 3; i++) { dot(x + i, y - 1, i == 1 ? C{0, 50, 64} : C{54, 54, 54}); dot(x + i, y, i == 1 ? C{20, 20, 22} : C{54, 54, 54}); }
-  dot(x + 1, y - 2, (now / 300) & 1 ? C{20, 70, 0} : C{8, 30, 0}); dot(x, y - 2, {0, 0, 0}); dot(x + 2, y - 2, {0, 0, 0});
+  for (int i = 0; i < 3; i++) { dot(x + i, y - 1, i == 1 ? C{34, 70, 8} : C{6, 64, 2}); dot(x + i, y, i == 1 ? C{4, 26, 0} : C{6, 64, 2}); }
+  dot(x + 1, y - 2, {34, 70, 8}); dot(x, y - 2, {0, 0, 0}); dot(x + 2, y - 2, {0, 0, 0});
 }
