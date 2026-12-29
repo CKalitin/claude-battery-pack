@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none; BMS bring-up order is final for the build plan (step numbers fixed)
-Blockers: LED and flex in transit by DHL since 25 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: LED and flex arrive by DHL (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
+Current task: LED protocol report (PCB-39): Chris likes it; added why the edges into LED 1 are rounded, 29 Dec; led_demo18 is live
+Blockers: BMS from PCBWay about 8 Jan
+Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: independent review of the BQ's OTP lists (25 Dec): encoding right, not cleared for writing until bench check 36 (temperature error, heat and overvoltage tests) has passed; 7.4 also needs check 23
+Last result: LED board REV C works, 28 Dec 17:05; the half-dark board was a dead ground jumper
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).

@@ -1,4 +1,4 @@
-# Handoff: harness (24 Dec 2026, evening)
+# Handoff: harness (28 Dec 2026)
 I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` here.
 **Goal:** every cable drawn, quoted, ordered or home-built. Mine: `lanes/pcb/cables/`, `lanes/pcb/reports/home-build-buy-list.md`, the harness part of `~/private-info/battery/pcb/`.
 **Current answer:** 1 set, every cable ready-made, in one request on rev AI. Not sent, not ordered.
@@ -6,14 +6,15 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 ## Next step
 1. [PCB-30](https://projects.ckalitin.com/i/PCB-30) asks Chris to OK two emails (every cable ready-made). On his answer, send `ai-pcbway.txt` and `ai-nextpcb.txt` word for word, as replies in the threads listed in the README of `~/private-info/battery/pcb/harness-order-20261224/`, with `harness-quote-AI.zip`. "Group A only": rewrite them and show him again. Record it with `issue decided`.
 2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
-- **By 29 Dec:** update PCB-30 either way, with the reply to NextPCB's sponsorship contact (`zep-reply.txt`) word for word.
+- [HAR-1](https://projects.ckalitin.com/i/HAR-1): OK the reply to NextPCB's sponsorship contact (`zep-reply.txt`). If the boards arrive first, change its 2nd paragraph and reask.
+- Tell main-battery the PCB-30 answer. All pack orders are on hold for the build time (MB-52; ops asks Chris): cables may change, so the emails say "latest drawings".
 - **Once PCBWay's price is in:** redo its sponsorship email and show it word for word.
 - [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): in review, nothing to answer.
 
 Mail watches: `WAITING.md`.
 
 ## Prices (USD), older drawings
-- **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
+- **NextPCB, 7 cables (29 Dec):** 451.87 for 1 set (≈ 514 delivered ⚠️), 948.78 for 5.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
 - C05 and C10-C14 on these drawings are unpriced.
 

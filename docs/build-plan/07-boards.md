@@ -127,6 +127,38 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 # Part B: the LED board
 
+### 7.3a LED board as delivered: does every pixel work?
+*bench · 40 min ⚠️ · live: 5 V on the LED board · possible as soon as the board is there, before J1 and F1*
+
+**Why:** found now, a dead pixel is the board maker's to put right. An ordinary microcontroller can make the data signal, so this needs neither the BMS board nor a DigiKey part. **The first board passed on 28 December:** ESP32-C6, 4.5 V, all colours right, and the white dot ran down the whole board. The second one hasn't been powered yet: do this step with it. <!-- src: lanes/pcb/led/test/README.md; pcb 2354, 2428 (Chris's test, about 17:05) -->
+
+**Have ready**
+- The LED board with pixels that hasn't been tested yet
+- An Arduino Uno or Nano, or an ESP32 board. An Uno or Nano gives a 5 V signal. An ESP32 gives 3.3 V: set the supply to **4.5 V** for it, as in the test that passed <!-- a pixel may need 0.7 VDD: 3.5 V at 5.0 V, 3.15 V at 4.5 V -->
+
+**Tools:** a 5 V supply for 1 A or more, best one with a current limit; multimeter, three thin wires, iron, solder braid.
+
+1. Have ops load the test program onto the microcontroller. Then unplug it.
+2. Board on a soft cloth, pixels down, connector corner at the top right, as in the picture. Tack on three wires: **+5 V to the hole marked 1, data to the hole marked 2, ground to F1's pad farther from J1.** Holes 3 and 4 lead nowhere while F1 is missing. <!-- led.kicad_pcb: J1.1 +5V, J1.2 DATA_IN, J1.3 and .4 and F1.1 GND_IN, F1.2 GND -->
+3. Ohms from the +5 V wire to the ground wire: not a short: ____. The reading may climb while capacitors charge.
+4. Data wire to **D6** on an Uno or Nano, to **GPIO 2** on an ESP32-C6, to **GPIO 4** on an older ESP32. Ground wire to the supply's − **and** to the microcontroller's GND. +5 V wire to the supply's +.
+   **Then measure from the microcontroller's GND pin to F1's pad farther from J1: under 1 Ω: ____.** A dead ground jumper made the first board look half broken: wrong colours, and dark from about pixel 250 on.
+5. Turn the board over, pixels up, with nothing metal under it. Supply at **5.0 V for an Uno or Nano, 4.5 V for an ESP32, limit 1 A**. Switch the supply on first, then the microcontroller. **F1 isn't there, so only the supply limits the current.**
+6. Watch it repeat: all dark, all red, all green, all blue, 2 s each. Then one white dot runs along the whole chain, from pixel 1 at the top right to pixel 617. Film it: that is your proof for the maker.
+7. Microcontroller off first, then the supply. Take the wires off, and clear holes 1 and 2 with braid for J1.
+
+| Check | Limit | Reading |
+|---|---|---|
+| Current, all dark | 0.3 to 0.6 A, calculated ⚠️ | ____ |
+| Current, in one colour | about 0.1 A more | ____ |
+| Red, green, blue | every pixel, the right colour | ____ ____ ____ |
+| White dot | reaches pixel 617 | ____ |
+
+**If it's wrong:** first swap the ground wire and measure it again, whatever the fault looks like. Nothing lights: check the data pin too. With a good ground, everything is dark or wrong from the same pixel on in every run: that pixel or the one before it is bad. Photograph it, write down where it is, and don't repair it: tell the pcb agent. Wrong colours all over with an ESP32 and a good ground: check that the supply is at 4.5 V, not 5.0 V.
+**Stop if:** it draws over 1 A or anything gets hot. Supply off.
+
+![Back of the LED board, connector corner: +5 V to hole 1, data to hole 2, ground to F1's far pad](fig/led_test_wiring.png)
+
 ### 7.4 Solder J1 and F1 on the back
 *README 3 · 20 min · live: nothing*
 
@@ -141,13 +173,13 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 1. Lay the board on a soft cloth, pixels down. Don't press on it. Both parts go on the bare back, at the top corner. <!-- src: led revc fab-notes.md line 13 -->
 2. F1: put solder on one of its two pads, slide the fuse in, then solder the other end. It has no polarity.
-3. J1: push the header in until it sits flat, plastic body on the bare back. Right way round: its nylon pegs fit their holes only one way, and the opening faces off the board edge. Pin 1 has the square pad. ⚠️ I haven't seen the real board: compare with the picture.
+3. J1: push the header in until it sits flat, plastic body on the bare back. Right way round: its peg goes into the large hole beside pins 1 and 2, and the opening faces off the board edge. The pads are all round; the numbers 1 to 4 are printed beside them, with a small triangle at pin 1. ⚠️ I haven't seen the real board: compare with the picture.
 4. Solder one pin, check that it still sits flat, then solder the other three.
 
 **Check:** F1 end to end under 1 Ω. J1 pin 3 to pin 4 under 1 Ω: both are ground. <!-- led netlist: GND_IN = F1.1, J1.3, J1.4 -->
 **If it's wrong:** F1 reads open: solder its ends again. It is the only one bought, so don't cook it: under 3 s an end. J1 the wrong way round: the C08 plug wouldn't line up. Take it off before you power anything.
 
-![Back of the LED board: J1 with pin 1, and F1](fig/led_back.png)
+The picture in 7.3a shows this corner, with the printed numbers and F1's two pads.
 
 ### 7.5 LED board: check it cold, then power it dark
 *bench · 25 min · live: 5 V on the LED board*
@@ -160,7 +192,7 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 **Tools:** bench supply, 0 to 15 V and up to 6 A here, with adjustable current limit (section 3; not ordered yet), multimeter, four thin wires.
 
-1. Right way round: pin 1 has the square pad; count 1, 2, 3, 4 from there. Ohms, nothing connected: J1 pin 1 to pin 3. The reading may climb while capacitors charge.
+1. Right way round: the numbers 1 to 4 are printed beside J1's pads. Ohms, nothing connected: J1 pin 1 to pin 3. The reading may climb while capacitors charge.
 2. Ohms: F1's end next to J1's ground to J1 pin 3, under 1 Ω. F1's other end to the ground pad of the last pixel's capacitor, under 1 Ω. The fuse sits in the ground side.
 3. Supply off. Set it to **5.0 V, limit 2.5 A**. <!-- src: led/design/bringup.md step 3 -->
 4. Connect + to J1 pin 1 and − to J1 pin 3. Connect J1 pin 2 (data) through the 1 kΩ to J1 pin 4.
@@ -180,7 +212,7 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 **If it's wrong:** no current at all: F1 or J1 has a dry joint. Volts low at the last pixel: touch up J1 and F1 and measure again.
 **Stop if:** any pixel lights, or it draws more than 0.8 A. Switch off and write down which pixel.
 
-**Later, once the BMS runs:** the colour, chain and heat tests need a data signal, and only the BMS board makes one. They are done with the pack firmware in 7.40.
+**Chain and colours** are tested in 7.3a. If you skipped it, do it now with the same program: +5 V on J1 pin 1, data on pin 2, ground on pin 3. The heat test is done with the pack firmware in 7.40.
 
 ---
 
@@ -660,7 +692,8 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
    | 2.0 kΩ | ____ kΩ | 598 | ____ | **low:** ____ | **low:** ____ |
    | 10 kΩ again | | 226 | ____ | high: ____ | high: ____ |
 
-   - **All within 10 of the table:** good, go on.
+   - **The other two channels, once, with 10 kΩ on TH2:** write down the room temperature: ____ °C. Type `ntc` and that temperature in tenths, so `ntc 215` for 21.5 °C. The last three lines give each channel's error, also in tenths. TS1: ____ DFETOFF: ____. TS3's line doesn't count here, because TH2 is a resistor. Both must be within 10 of TS3's error, which is your reading in the table less what it should be: ____. <!-- bench-checks.md 36; pcb 2216; bringup.c BU_C_NTC -->
+   - **All TS3 readings within 10 of the table:** good, go on.
    - **10 to 40 too low:** send the pcb agent the numbers now. Leave TH2's wires on with the 10 kΩ clipped to them, and skip the soldering in line 2. You can finish this step like that, but **stop before 7.24.** Three settings are added, ops sends a new image, and you repeat 7.22 from line 5 and all of 7.23. With the new image every TS3 reading must be within 10 of the table.
    - **Anything else,** or a signal different from the table: stop, and tell the pcb agent.
 2. Off. Unplug J201 (one mating). Take the two wires off TH2 and solder the last thermistor there. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
@@ -870,13 +903,13 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Why:** they decide whether the pack may charge. A cold solder joint shows here as a wrong temperature.
 
 1. Let the board and the simulator lie side by side for 15 min. Write down the room temperature: ____ °C.
-2. Type `ntc`.
-3. Compare the millivolts of TH1301, NTC4 and NTC5 with the table in 7.2, **not with the console's PASS or FAIL**: the console assumes 25 °C.
+2. Type `ntc` and the room temperature in tenths, so `ntc 215` for 21.5 °C.
+3. Compare the millivolts of TH1301, NTC4 and NTC5 with the table in 7.2, **not with the PASS or FAIL behind them**: those assume 25 °C. **Only the last three lines count for the protection chip's channels:** they are judged against your room.
 
 | Check | Limit | Reading |
 |---|---|---|
 | TH1301, NTC4, NTC5 | table value for your room, ± 0.03 V | ____ ____ ____ |
-| BQ TS1, TS3, DFETOFF (tenths of a degree: 206 is 20.6 °C) | room minus 2.4 °C, ± 2 °C. If 7.23, line 1, found an error that wasn't corrected, that much lower again | ____ ____ ____ |
+| Last three lines: error of BQ TS1, TS3, DFETOFF, in tenths of a degree | `PASS`: within 10. If 7.23, line 1, found an error that wasn't corrected, it fails with that same number | ____ ____ ____ |
 
 <!-- src: bringup.md step 12 -->
 **If it's wrong:** about 3.3 V is an open thermistor, 0 V a short. TH1301 is on the board itself and warms up with it: measure soon after switching on.
@@ -1196,7 +1229,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 # Part G: the pack image
 
 ### 7.38a Bring-up step 21a: load the pack image
-*45 min · live: first 12.8 V on C02 and the orange ring, then only 5 V from USB*
+*60 min ⚠️ · live: first 12.8 V on C02 and the orange ring, then only 5 V from USB, then 12.8 V again*
 
 **Why:** only this image can close the contactor in the pack, and only it has Wi-Fi. Its settings must match the board in front of you. A setting you can't see is a setting you can't trust.
 
@@ -1227,6 +1260,16 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 5. Supply off. Only USB in. Ops sends the pack image, reads it back and compares: ____
 6. Supply on, wake, console open. One line at boot must read: `settings: contactor core ON, K1101 fitted, LOAD+ bleed not fitted, shunt sign +1, Wi-Fi password set, website password set`. The sign is the one from 7.36, so −1 is possible. Compare word by word: ____ <!-- main.c:350; bringup.md 21a -->
+7. **Does the Wi-Fi start leave the protection chip alone for too long?** <!-- bringup.md 21a (6b426d04); pcb 2216, 2220; firmware 9fe8db76 -->
+   - Supply off first. The 12 Ω, on its metal plate, on C04 in J204; the 91 Ω on C05 in J206. F202 back in: ____. The bench bank stays off. The simulator stays in. No contactor, no charger, no cell. **Why the loads:** without the 12 Ω the board reports `E_GV14`, and that hides the fault you're looking for.
+   - Supply **12.8 V, limit 3 A**. Meter on volts across the 12 Ω. **It has voltage for more than 1.5 s: supply off at once.** Hands off, it gets hot.
+   - Start the board **10 times**: supply off, 5 s, on, wake, console open. About 1 s after each start it prints `BQ: longest time without a frame over the Wi-Fi start … ms`. ____ ____ ____ ____ ____ ____ ____ ____ ____ ____ ms
+   - **A start doesn't count,** and you do one more, if you missed the line, or if it prints `E_GV14` or `E_X2`: then check the 12 Ω's leads first. Other faults don't matter here.
+   - Longest **under 1,500 ms**, and no `E_BQ` in ten starts that count: good.
+   - Otherwise tell the firmware agent. **A board marked `7.4` then doesn't go into the pack yet:** its chip switches off after 2 s of silence.
+   - A line that begins `BQ host watchdog had opened the outputs`: write it down and tell the firmware agent. What it goes on to say matters: <!-- pcb 2223; main.c:342 -->
+     - `gone after … ms`: no failure.
+     - `NOT GONE after … ms`: **a failure, like `E_BQ`.** The board doesn't go into the pack until the firmware agent has looked at it.
 
 **Any setting that differs, or that the boot text doesn't show: stop.** No 7.39 with it. <!-- src: bringup.md 21a -->
 **Check:** the read-back is the same, and the boot text shows the same settings as the table.
@@ -1246,9 +1289,11 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **Fit R_BLEED**
 
-1. Off. Lay the resistor flat across TP304 and TP901, the last two pads of the row, 6.5 mm apart. No polarity. Solder both ends. **No epoxy yet.**
+1. Off. F202 **out** again, C04 and C05 unplugged. Lay the resistor flat across TP304 and TP901, the last two pads of the row, 6.5 mm apart. No polarity. Solder both ends. **No epoxy yet.**
 2. Ohms, TP901 to TP304: 95 to 101 kΩ: ____ <!-- 100 k 1 % with the board in parallel, a little less -->
-3. F202 still out. On, wake, ask for a close with a second short press. About 2 s later the console prints `open-fuse gate: LOAD+ after each pulse … mV (B+ … mV)`. The first number is under 1,000 mV: ____. If it prints `open-fuse gate skipped`, nothing was tested: drain the orange ring and ask again.
+3. Does it empty the dead copper? Set up as in line 5, but with F202 **in**. On, wake, the self-test passes. Then take F202 **out** with the board on, wait 2 s, ask for a close with a second short press. After about 5 s the console prints `open-fuse gate: LOAD+ after each pulse … mV (B+ … mV)`, with eight numbers. **All eight** are under 1,000 mV; the highest: ____. The close is refused with `E_PRE_OPEN`: ____. <!-- bringup-fw.md item on bench check 16: booted with F202 out, P3 fails first and the gate is never reached; pack_core.c:235-238 -->
+   - **Why the fuse is in at first:** switched on without it, the self-test already fails, and this number is never printed.
+   - No such line, no `E_PRE_OPEN`, and the page says `LOAD+ held up`: the resistor isn't connected. Off, and check its two joints. <!-- pcb 2225 -->
 4. Have ops send the pack image again, for the same mark `7.3` or `7.4`, with `LOADP_BLEED` **on**, read back as before. The `settings:` line now says `LOAD+ bleed fitted`: ____
 
 **The pulled fuse**
@@ -1269,16 +1314,16 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **The numbers behind it**
 
-9. Off. F202 in. Bench bank on, orange ring under 1 V. On, wake, the self-test passes. **Now the quick drain across the bank for 20 s, then off:** near full, the program skips the check. Ask for a close. The console prints LOAD+ after each pulse, as in line 3.
+9. Off. F202 in. Bench bank on, orange ring under 1 V. On, wake, the self-test passes. **Now the quick drain across the bank for 20 s, then off:** near full, the program skips the check. Ask for a close. The console prints LOAD+ after each pulse, about 2 s after a close that works. If it prints `open-fuse gate skipped`, nothing was tested: drain longer and ask again. That holds for lines 10 and 11 too.
 10. Off, drain, bank off. Now the 470 µF, right way round: **striped side to the black ring**, + to the orange ring, no resistor across it. The same again, with the quick drain on for 3 s. Drain it afterwards too; by itself it takes minutes.
-11. Off. Pull F202, capacitor off. The same again: this is the "blown" case.
+11. The "blown" case. Off, ring drained, F202 still in, 470 µF still on. On, wake, the self-test passes. Then take F202 out, wait 2 s, ask for a close, as in line 3. Off, F202 back in, drain the capacitor. <!-- bringup-fw.md: booted with F202 out the gate is never reached -->
 12. **Warm the board to 60 °C** by its own sensor, TH1301, on the pack's page: warm air from 30 cm, slowly. Never above 65 °C: at 70 °C the pack switches off. Repeat lines 9 to 11 at once.
 
 | LOAD+ after a pulse | Limit | At room temperature | At 60 °C |
 |---|---|---|---|
 | Bank, 4.7 mF | over 3.0 V within 8 pulses; about 1.3 V after the first | ____ | ____ |
 | 470 µF | under B+ − 2 V after the first, so under 10.8 V; expect about 8 V | ____ | ____ |
-| F202 out | **1.5 V at most** | ____ | ____ |
+| F202 out, the highest of the eight numbers | **1.5 V at most** | ____ | ____ |
 
 <!-- src: bench-checks.md row 16c, limits restated 24 Dec (13.2 V: 1.3 V and 8.3 V); PC_HOT_BOARD_DC 700 -->
 **Any box outside its limit: stop. The contactor isn't closed in the pack until all of them pass.** <!-- bringup.md: "stop: no step 23" -->
