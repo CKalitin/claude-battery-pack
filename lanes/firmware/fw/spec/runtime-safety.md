@@ -223,6 +223,10 @@ REG2 supplies the low side of both coil drivers (U802 for the GV14, U1002 for th
   - Only while the BQ is silent and the coil on, the pulse repeats every 2.2 s, as before.
   - Cost: with a REG2 off that is acknowledged but doesn't help, the pulse starts up to 40 ms later than before. With one that helps, the contactor opens about 1 s sooner.
   - A BQ that resets brings REG2 back (from its OTP) and with it the coil: off again within about 0.1 s.
+- **X2 low without a command and nothing shows closed contacts (`st_monitor`, 2026-12-29, pcb's question):** REG2 off in the same pass, 0.2 to 1.2 s after the command, wait 40 ms, read X2 again. High: the coil was really on (Q801 shorted), E_X2. Still low: the coil or its lead is open, E_GV14 as before.
+  - Before, with less than 2 A flowing, the contactor stayed closed until LOAD+ proved it after the 60 s grace.
+  - A lead that is back later: E_GV14 stays and can be cleared.
+- **REG2 on again after a clear or /selftest (`st_reg2_back`, 2026-12-29, found in review):** an ESP32 restart forgets why REG2 was off, and with Q801 shorted REG2 on would close the contactor without precharge. So DDSG is first held low as a GPO, then REG2 on, then a 50 µs pulse of DDSG alone. X2 low: E_X2, REG2 off, no self-test. If DDSG can't be set, or the pulse gives no clear answer, REG2 stays off and the self-test fails; the next clear tries again. After this E_X2 the pins stay GPOs, so an ESP32 restart shows E_OTP. G2 in the self-test gives E_X2 for the same reason.
 - **Charger relay coil on without a command, contactor open (`st_monitor`):** REG2 off and E_RLY latched, 0.2 s after the last command at the earliest, checked every second. Never while GV14_EN is on, and the GV14 never waits for it. If the write fails nothing else changes.
 - **REG2 comes back on only after a clear,** just before the self-test that proves it, never at a start: with E_X2 that would close the contactor. A restart with REG2 off therefore shows E_REG2 until it is cleared.
 

@@ -190,6 +190,14 @@ static void x2_awake(double s) { run_s(s); CHECK(!hw.bq.shutdowns && hw.esp_on &
 static void t_x2(void) { NEED(x2_go(), "start"); hw.button = false; falls(S_CONTACT, 0, 50 + 100 + 12, "coil on uncommanded (X2)"); x2_awake(30); no_close("E_X2 stands"); }   /* 50 ms, REG2 off before the log */
 static void t_x2_slow_log(void) { hw.nvs_erase_us = 500 * MS; NEED(x2_go(), "start"); hw.button = false; falls(S_CONTACT, 0, 50 + 100 + 12, "X2 while the log erases flash"); }
 static void t_x2_load_gone(void) { NEED(x2_go(), "start"); run_ms(70); hw.button = false; hw.load_a = 0; UNTIL(!sig[S_CONTACT].on, 100 + 12); run_s(3); CHECK(!sig[S_CONTACT].on && sig[S_CONTACT].t_off - sig[S_GV14_EN].t_off < 162 * MS, "X2, load gone after 70 ms: contactor %d", sig[S_CONTACT].on); }
+static void t_x2_idle(void) {                               /* under 2 A nothing shows that the contacts are closed: REG2 off anyway, in the next pass of the 1 s monitor. Until 2026-12-29 this took the 60 s of the LOAD+ grace */
+    if (!closed()) { fail("no close"); return; } hw.load_a = 0.5; run_s(1); hw.q801 = 1; allow("flash written"); pulse_button(300); NEED(!sig[S_GV14_EN].on && sig[S_CONTACT].on, "this tests nothing"); falls(S_CONTACT, 0, 200 + 1100 + 12, "coil on uncommanded, 0.5 A");
+    run_s(3); CHECK(!strcmp(st_fault(), "E_X2"), "fault %s, not E_X2: a clear would close the contactor", js);
+    run_s(30); CHECK(!hw.bq.shutdowns && hw.esp_on && !sig[S_COIL].on && !sig[S_CONTACT].on, "%d SHUTDOWNs, coil %d", hw.bq.shutdowns, sig[S_COIL].on); http("GET", "/log", NULL, NULL); CHECK(strstr(web.body, "E_X2"), "E_X2 not logged"); http("GET", "/api/live", NULL, NULL); CHECK(strstr(web.body, "E_X2"), "E_X2 not on the page"); no_close("E_X2 stands"); }
+/* the ESP32 restarts with REG2 off and forgets why: a clear must not close the contactor on the shorted Q801 */
+static void t_x2_restart_clear(void) { hw.usb = true; NEED(x2_go(), "start"); hw.button = false; hw.load_a = 0; run_s(3); esp_reset_now(1, false); run_s(15); NEED(!sig[S_COIL].on, "coil on after the restart"); sig_reset(); hw.button = true; run_s(5); hw.button = false; run_s(10);
+    CHECK(!sig[S_CONTACT].n_on && !sig[S_CONTACT].on, "the clear closed the contactor"); CHECK(!strcmp(st_fault(), "E_X2"), "fault %s, not E_X2", js); no_close("Q801 shorted"); }
+static void t_coil_back(void) { NEED(ready(), "start"); hw.coil_open = true; run_s(3); NEED(!strcmp(st_fault(), "E_GV14"), "fault %s", js); run_s(20); hw.coil_open = false; run_s(3); CHECK(!strcmp(st_fault(), "E_GV14"), "coil lead back: %s, not E_GV14", js); hw.button = true; run_s(5); hw.button = false; run_s(8); CHECK(!strcmp(st_fault(), "E_NONE"), "after the clear: %s", js); }
 static void t_x2_held(void) { NEED(x2_go(), "start"); falls(S_CONTACT, 0, 50 + 100 + 12, "X2, lid button held"); x2_awake(5); }
 static void t_x2_reset(void) {                              /* the BQ resets by itself: REG2 comes back on, and the coil with it. Off again within 100 ms and the drop time */
     hw.usb = true; NEED(x2_go(), "start"); hw.button = false; run_s(3); allow("inrush"); bq_power_cycle(); NEED(UNTIL(sig[S_COIL].on, 1500), "the coil doesn't come back: this tests nothing"); run_ms(200); x2_awake(5);
@@ -823,7 +831,7 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"x1", " on k1101 neg ", t_x1},
     {"x1b", " on ", t_x1b},
     {"x2", " on ", t_x2},
-    {"x2_load_gone", " on ", t_x2_load_gone},
+    {"x2_load_gone", " on ", t_x2_load_gone}, {"x2_idle", " on ", t_x2_idle}, {"x2_restart_clear", " on ", t_x2_restart_clear}, {"coil_back", " on ", t_coil_back},
     {"x2_slow_log", " on ", t_x2_slow_log}, {"x2_held", " on ", t_x2_held}, {"x2_reset", " on ", t_x2_reset}, {"x2_ignored", " on ", t_x2_ignored}, {"x2_ignored_held", " on ", t_x2_ignored_held},
     {"x2_silent", " on ", t_x2_silent}, {"x2_silent_held", " on ", t_x2_silent_held}, {"x2_retry", " on ", t_x2_retry},
     {"rly_fet", " on ", t_rly_fet}, {"rly_fet_ignored", " on ", t_rly_fet_ignored}, {"rly_weld", " on ", t_rly_weld},

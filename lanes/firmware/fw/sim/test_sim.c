@@ -56,11 +56,12 @@ int main(void) {
             st_hal_t h = sim_hal(&s);
             st_cmd_t k = {.bq_alert = true, .spi_bad = true, .ms_since_cmd = 1000};
             st_report_t r0 = r; r0.latched = false; r0.fault = E_NONE;
-            st_code_t c0 = st_monitor(&h, &r0, k);   /* no load, inside the weld grace: X2 alone can't tell this from an open coil (pcb review M1) */
-            CHECK("Q801 short, no load, in grace: E_GV14, no shutdown yet", c0 == E_GV14 && !st_needs_bq_shutdown(c0));
-            s.load_a = 5; sim_step(&s, 300); r0.latched = false; r0.fault = E_NONE;
+            st_code_t c0 = st_monitor(&h, &r0, k);   /* no load, inside the weld grace: REG2 off tells it from an open coil (2026-12-29; E_GV14 and a closed contactor until then) */
+            sim_step(&s, 20); CHECK("Q801 short, no load, in grace: REG2 off opens the GV14, E_X2", c0 == E_X2 && !s.reg2_on && !s.gv14_closed);
+            s.reg2_on = 1; s.load_a = 5; sim_step(&s, 300); CHECK("Q801 short: a BQ reset brings REG2 and the coil back", s.gv14_closed); r0.latched = false; r0.fault = E_NONE;
             st_code_t c = st_monitor(&h, &r0, k);
             CHECK("Q801 short, current flows: monitor gives E_X2 even with ALERT and SPI bad", c == E_X2 && st_needs_bq_shutdown(c));
+            s.reg2_on = 1; sim_step(&s, 300);   /* the REG2 write lost: SHUTDOWN is what is left */
             h.bq_shutdown(h.ctx); sim_step(&s, 20);
             CHECK("Q801 short: SHUTDOWN opens the GV14", !s.gv14_closed);
         } else CHECK("no boot fault closes the GV14", s.gv14_closes == 0);

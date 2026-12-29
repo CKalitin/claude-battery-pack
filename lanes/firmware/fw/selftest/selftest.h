@@ -71,6 +71,7 @@ typedef struct {
 #define ST_NTC_SPREAD_FAIL_DC 200   /* over 20 K: E_RANGE, B2 fails; re-checked at every boot */
 
 void st_boot(const st_hal_t *h, st_report_t *rep);                          /* B0 ... P3, contactor open throughout */
+bool st_reg2_back(const st_hal_t *h, st_report_t *rep);                    /* before st_boot after a clear or /selftest: REG2 on again without closing the contactor on a shorted Q801. false = shorted: E_X2 latched, no st_boot */
 bool st_close_allowed(const st_hal_t *h, st_report_t *rep);                 /* the only gate to GV14_EN */
 typedef struct { bool gv14, pre, chg_rly, bq_alert, spi_bad; int ms_since_cmd; } st_cmd_t;
 st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz and on ALERT. E_X2 wins over every other code (it alone asks for SHUTDOWN) */

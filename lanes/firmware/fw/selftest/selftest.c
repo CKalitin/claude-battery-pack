@@ -1,5 +1,6 @@
 #include "selftest.h"
 #include "pc_temp.h"
+#include "st_boot_aux.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -40,6 +41,7 @@ static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper,
                                                                                 gpo_restore: DDSG stays a low GPO, so the coil stays off until BQ SHUTDOWN (spec review MAJOR 4) */
     int pb = h->pulse(h->ctx, lower, PULSE_US, READ_US); bool b = pb >= 0 && (pb & sense);
     put(r, base + 2, b, pb, code);                                           /* 2: BQ FET only, still high */
+    if (base == ST_G0 && hi0 && a && pb >= 0 && !b) { r->fault = E_X2; r->latched = true; return; }   /* DDSG alone drives the coil: Q801 is shorted, and it was hidden because DDSG was held low (st_reg2_back) or REG2 was off. No gpo_restore, as above: it would close the contactor */
     h->delay_ms(h->ctx, 100);                                               /* coil rest, spec 4 */
     int pc = h->pulse(h->ctx, upper | lower, PULSE_US, READ_US); bool c = pc < 0 || (pc & sense);
     r->r[base + 3] = !c ? ST_PASS : ST_FAIL; r->value[base + 3] = pc;        /* 3: both, low. Its code is decided with B1b */
@@ -107,6 +109,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
        ENERGISED through the ESP32 side (Q801/U801/GPIO41 short) with DDSG high: the contactor is closed without precharge and only BQ SHUTDOWN opens it.
        An open coil reads low at G0 and G1 alike, so it stays E_GV14 (no shutdown). E_X2 overrides the first-wins latch because it alone asks for SHUTDOWN */
     if (r->r[ST_G0] == ST_FAIL && r->r[ST_G1] == ST_PASS) { r->fault = E_X2; r->latched = true; return; }   /* nothing else runs: the caller logs, then SHUTDOWN */
+    if (r->fault == E_X2) return;                                           /* found at G2 */
     path(h, r, ST_C0, OUT_CHG_RLY_EN, OUT_DCHG_HI, IN_SNS_RLY, E_RLY);
     /* B1b: both G3 and C3 failing means REG2 (U802, U1002 unpowered); one failing is that path */
     bool g3 = r->r[ST_G3] == ST_PASS, c3 = r->r[ST_C3] == ST_PASS;
@@ -140,6 +143,17 @@ static bool required_ok(const st_report_t *r, bool with_precharge) {
     if (with_precharge) { const st_id_t p[] = {ST_P1, ST_P2, ST_P4, ST_P3}; for (int i = 0; i < 4; i++) if (r->r[p[i]] != ST_PASS) return false; }
     return r->r[ST_M2] != ST_FAIL && r->r[ST_M1] != ST_FAIL;
 }
+/* A monitor pass or E_X2 may have switched REG2 off, and an ESP32 restart forgets why. DDSG is high on a healthy BQ: with Q801 shorted, REG2 on would close the contactor.
+   So DDSG becomes a low GPO first, then REG2 on, then a pulse of DDSG alone: X2 low = Q801 is shorted. Then REG2 off again and no gpo_restore. DDSG not known low: REG2 stays off, the self-test says why */
+bool st_reg2_back(const st_hal_t *h, st_report_t *r) {
+    h->set(h->ctx, 0xFF, false);
+    if (h->pulse(h->ctx, OUT_DDSG_HI, PULSE_US, READ_US) < 0) return true;
+    h->reg2(h->ctx, true); h->delay_ms(h->ctx, 20);
+    const bool was = h->inputs(h->ctx) & IN_SNS_GV14; const int p = h->pulse(h->ctx, OUT_DDSG_HI, PULSE_US, READ_US);
+    if (was && p >= 0 && !(p & IN_SNS_GV14)) { h->reg2(h->ctx, false); r->fault = E_X2; r->latched = true; return false; }
+    if (!was || p < 0) h->reg2(h->ctx, false);                              /* no verdict (open coil, or a command that didn't get through): off, or gpo_restore could close the contactor. The self-test fails, the next clear tries again */
+    h->gpo_restore(h->ctx); return true;
+}
 bool st_close_allowed(const st_hal_t *h, st_report_t *r) {
     if (r->latched || !required_ok(r, false)) return false;
     if (required_ok(r, true)) return true;
@@ -159,7 +173,13 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
        (current flowing, or LOAD+ at B+ after the weld grace); otherwise an open coil or lead: E_GV14, no shutdown. With no load and inside the 60 s grace a truly
        energised coil is reported E_GV14 and becomes E_X2 as soon as current flows (boot G0b catches it at power-up) */
     bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= st_bref_mv(s.cell_mv, s.pack_mv) - 1000);
-    if (x2_low && !k.gv14 && settled) c = closed_evidence ? E_X2 : E_GV14;  /* R1: off but the coil node is low */
+    /* Q801 shorted or an open coil? REG2 off settles it at once (2026-12-29, pcb's question): only a coil that is really on lets X2 go high again. Before, a load under 2 A kept the contactor closed for up to the 60 s of the grace.
+       Judged by X2 alone, acknowledged or not. E_X2, because a clear switches REG2 on again. A lead that touches again later stays E_GV14 */
+    if (x2_low && !k.gv14 && settled) {
+        c = closed_evidence ? E_X2 : E_GV14;                                /* R1: off but the coil node is low */
+        h->set(h->ctx, 0xFF, false);
+        if (!(h->inputs(h->ctx) & IN_SNS_GV14)) { h->reg2(h->ctx, false); h->delay_ms(h->ctx, ST_REG2_DROP_MS); if (h->inputs(h->ctx) & IN_SNS_GV14) c = E_X2; }
+    }
     else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got || (h->cfg_mode && h->cfg_mode(h->ctx))) c = E_SPI;   /* CONFIG_UPDATE: answers, but measures nothing */
     else if (sh && oc) c = E_OC;
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */

@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
-typedef struct { int cfgu, frozen, q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, reg2_off_bad, reg2_ms, reg2_pulse_ms, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, late_low, scan_at, scan_mv, hold_load, kept, shut; int ntc_dk[6]; int stack_e, full, blank_on, hi; } B;   /* hi: DDSG and DCHG high; stack_e: error of the BQ's stack reading; full: LOAD+ once charged (0 = 13.0 V); blank_on: once LOAD+ is charged cell 2 reads 0 (1) or 100 mV (2) */   /* 0 ok, 1 open, 2 short */
+typedef struct { int dly_out, cfgu, frozen, q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, reg2_off_bad, reg2_ms, reg2_pulse_ms, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, late_low, scan_at, scan_mv, hold_load, kept, shut; int ntc_dk[6]; int stack_e, full, blank_on, hi; } B;   /* hi: DDSG and DCHG high; stack_e: error of the BQ's stack reading; full: LOAD+ once charged (0 = 13.0 V); blank_on: once LOAD+ is charged cell 2 reads 0 (1) or 100 mV (2) */   /* 0 ok, 1 open, 2 short */
 static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
 static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
 static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
@@ -26,7 +26,7 @@ static int pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void
 static uint8_t inputs(void *c) { B *b = c; uint8_t r = b->led_flt ? 0 : IN_LED_FLT_N; if (b->gv14_on && !b->nopull ? 0 : x2_high(b, 0, b->hi)) r |= IN_SNS_GV14; if (b->rb_bad ? !b->gv14_on : b->gv14_on) r |= IN_GV14_EN_RB; if (r_high(b, 0, b->hi)) r |= IN_SNS_RLY; if (!(b->out & 128) && !b->inv_stuck) r |= IN_INV_STATE;   /* bit set = remote off, as on hardware */ return r; }
 static bool restore(void *c) { B *b = c; b->restores++; if (b->restore_bad != 1) b->cfgu = 0; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
 static void setf(void *c, uint8_t o, bool s) { B *b = c; b->set_calls++; if (s && (o & OUT_PUMP_RUN)) b->armed = b->now + 45; if (s) b->out |= o; else b->out &= (uint8_t)~o; }
-static void dly(void *c, int m) { B *b = c; int p0 = b->now / 189; b->now += m; if (b->now / 189 != p0) b->scan_mv = load(b);   /* PACK is measured once per 189 ms */ if (on(b->q901, b->out & OUT_Q901) && (b->out & OUT_PUMP_RUN)) b->cond += m; (void)load(b); if (b->armed && b->now >= b->armed) { b->out &= (uint8_t)~OUT_PUMP_RUN; b->armed = 0; } }   /* an un-re-armed burst ends after 45 ms */
+static void dly(void *c, int m) { B *b = c; int p0 = b->now / 189; b->now += m; b->dly_out = b->out; if (b->now / 189 != p0) b->scan_mv = load(b);   /* PACK is measured once per 189 ms */ if (on(b->q901, b->out & OUT_Q901) && (b->out & OUT_PUMP_RUN)) b->cond += m; (void)load(b); if (b->armed && b->now >= b->armed) { b->out &= (uint8_t)~OUT_PUMP_RUN; b->armed = 0; } }   /* an un-re-armed burst ends after 45 ms */
 static bool reg2f(void *c, bool s) { B *b = c; if (s ? b->reg2_back_bad : b->reg2_off_bad) return false; if (!s) b->reg2_ms = b->now; b->reg2 = s; return true; }
 static bool held(void *c) { return ((B *)c)->held; }
 static void ledf(void *c, bool e, bool f) { B *b = c; b->led_on = e; b->frames = e && f; }
@@ -97,7 +97,7 @@ static void aux_tests(int *n, int *fails) {
 }
 int main(void) {
     T("healthy", E_NONE, 1, 0, (void)b);
-    T("Q802 shorted", E_GV14, 0, 0, b.q802 = 2); T("Q801 shorted", E_GV14, 0, 0, b.q801 = 2);
+    T("Q802 shorted", E_GV14, 0, 0, b.q802 = 2); T("Q801 shorted", E_X2, 0, 0, b.q801 = 2);
     T("Q801 open", E_GV14, 0, 0, b.q801 = 1); T("Q802 open", E_GV14, 0, 0, b.q802 = 1);
     T("GV14 coil open", E_GV14, 0, 0, b.coil = 1); T("relay FET short upper", E_RLY, 0, 0, b.qr1 = 2); T("relay FET short lower", E_RLY, 0, 0, b.qr2 = 2);
     T("relay FET open", E_RLY, 0, 0, b.qr1 = 1); T("relay coil open", E_RLY, 0, 0, b.rcoil = 1);
@@ -141,7 +141,7 @@ int main(void) {
       if (q.out) { fails++; puts("FAIL link: both relays must open"); }
       st_link(&k, &x, true); if (!x.latched || st_close_allowed(&k, &x)) { fails++; puts("FAIL link: must stay latched when the BQ returns"); } }
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); q.miss = 1; st_monitor(&k, &x, idle); st_monitor(&k, &x, idle); q.miss = 0; st_monitor(&k, &x, idle); q.miss = 1; st_monitor(&k, &x, idle); n++; if (st_monitor(&k, &x, idle) != E_NONE) { fails++; puts("FAIL misses must reset on a good frame"); } }
-    B b = good(); st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); b.x2stuck = 1; st_monitor(&h, &r, idle); b = good(); h = H(&b); st_monitor(&h, &r, idle);
+    B b = good(); st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); b.rb_bad = 1; st_monitor(&h, &r, idle); b = good(); h = H(&b); st_monitor(&h, &r, idle);
     n++; if (st_clear(&r, false) || !r.latched || !st_clear(&r, true) || r.latched || st_close_allowed(&h, &r)) { fails++; puts("FAIL clear: cleared board must not close before a new boot test"); }
     { st_report_t q; memset(&q, 0, sizeof q); q.latched = true; q.fault = E_BQ; n++; if (st_clear(&q, true) == false) { fails++; puts("FAIL clear: E_BQ must clear on a long press"); }
       memset(&q, 0, sizeof q); q.latched = true; q.fault = E_X2; n++; if (st_clear(&q, true) || q.fault != E_X2) { fails++; puts("FAIL clear: E_X2 must never clear while running (review M2)"); }
@@ -298,6 +298,19 @@ int main(void) {
       q.hi = 0; bad += st_x2_step(&s, &k, false, T0 + 70000) || !s.sent; bad += st_shut_edge(&s, true, false, false, false, T0 + 70100);   /* coil off, BQ still silent: the button gives no second edge */
       bad += st_x2_step(&s, &k, true, T0 + 71000) || s.sent;                                                         /* it answers again: a new request */
       if (bad) { fails++; printf("FAIL E_X2 steps: %d\n", bad); } }
+    {   /* X2 low without a command, no current: REG2 off tells a coil that is on (Q801 shorted) from an open one, in the same pass (2026-12-29) */
+      int bad = 0; n += 14; st_report_t x; st_cmd_t c; memset(&c, 0, sizeof c); B q = good(); st_hal_t k = H(&q); st_boot(&k, &x); q.q801 = 2; q.hi = 1;
+      c.ms_since_cmd = 100; bad += st_monitor(&k, &x, c) != E_NONE || !q.reg2; c.ms_since_cmd = 5000;                  /* not settled: nothing */
+      q.out = 0xFF; { const int t = q.now; bad += st_monitor(&k, &x, c) != E_X2 || q.reg2 || q.dly_out || q.out || q.now - t != ST_REG2_DROP_MS; } bad += st_monitor(&k, &x, c) != E_NONE || x.fault != E_X2; bad += st_clear(&x, true);
+      q = good(); st_boot(&k, &x); q.coil = 1; for (int i = 0; i < 5; i++) bad += st_monitor(&k, &x, c) != E_GV14; bad += q.reg2 || x.fault != E_GV14;   /* open coil */
+      q.coil = 0; bad += st_monitor(&k, &x, c) != E_NONE || x.fault != E_GV14; bad += !st_clear(&x, true); bad += !st_reg2_back(&k, &x) || !q.reg2; q.kept = q.scan_mv = 0; st_boot(&k, &x); bad += x.latched || !st_close_allowed(&k, &x);   /* the lead is back later: cleared, tested, fine */
+      q = good(); st_boot(&k, &x); q.q801 = 2; q.hi = 1; q.reg2_off_bad = 1; bad += st_monitor(&k, &x, c) != E_GV14;   /* the off didn't get through */
+      q = good(); st_boot(&k, &x); q.hi = q.gv14_on = 1; c.gv14 = true; bad += st_monitor(&k, &x, c) != E_NONE || !q.reg2;   /* commanded on: REG2 is left alone */
+      /* REG2 off, the ESP32 restarted and forgot why. DDSG held low, G0 and G1 pass, G2 finds the short: no gpo_restore, or the contactor closes */
+      q = good(); q.q801 = 2; { const int rs = q.restores; q.reg2 = 0; memset(&x, 0, sizeof x); bad += st_reg2_back(&k, &x) || x.fault != E_X2 || !x.latched || q.reg2 || q.restores != rs; q.reg2 = 1; st_boot(&k, &x); bad += x.fault != E_X2 || x.r[ST_G2] != ST_FAIL || q.restores != rs || x.r[ST_C0] != ST_NOT_TESTED; }
+      q = good(); q.reg2 = 0; q.late = 1; q.pulses = 0; bad += !st_reg2_back(&k, &x) || q.reg2;                             /* DDSG not known low: REG2 stays off */
+      q = good(); q.coil = 1; memset(&x, 0, sizeof x); { const int rs = q.restores; bad += !st_reg2_back(&k, &x) || x.latched || q.restores != rs + 1 || q.reg2; q = good(); q.late = 2; bad += !st_reg2_back(&k, &x) || x.latched || q.reg2 || !q.restores; st_boot(&k, &x); bad += !x.latched; }   /* open coil: X2 was low already, no verdict here */
+      if (bad) { fails++; printf("FAIL X2 probe: %d\n", bad); } }
     {   /* charger relay coil on without a command, contactor open (L.1): REG2 off, E_RLY latched. Never with GV14_EN on, and not inside the settle time */
       int bad = 0; n += 6; st_report_t x; st_cmd_t c; B q = good(); st_hal_t k = H(&q); st_boot(&k, &x); q.qr1 = 2; q.hi = 1;
       memset(&c, 0, sizeof c); c.ms_since_cmd = 100; bad += st_monitor(&k, &x, c) != E_NONE || !q.reg2; c.ms_since_cmd = 5000; c.gv14 = true; q.gv14_on = 1; bad += st_monitor(&k, &x, c) != E_NONE || !q.reg2;

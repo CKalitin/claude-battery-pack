@@ -525,8 +525,9 @@ void app_main(void) {
             const st_req_t q = st_selftest_allowed(in, k); rerun = q == ST_REQ_OK && job_claim();
             if (!rerun) printf("selftest refused: %s\n", q == ST_REQ_OK ? "firmware update running" : st_req_name(q));
         }
-        if (cleared || rerun) { hal_bq_balance(0); h.reg2(h.ctx, true);   /* a stuck charger relay had switched it off (st_monitor); the test proves it. Not at a start: with E_X2 this would close the contactor, and E_X2 never gets here */
-            boot_test(&h, &r);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();   /* P3 charges LOAD+: the E_WELD grace restarts */
+        if (cleared || rerun) { hal_bq_balance(0); const bool safe = st_reg2_back(&h, &r);   /* st_monitor had switched it off; the test proves it. DDSG is held low first: after an ESP32 restart nobody knows any more that Q801 is shorted. Not at a start */
+            if (safe) boot_test(&h, &r);   /* no bleed during the test's cell checks (balancing review m5) */
+            job_release(); ran = true; t0 = t_retry = esp_timer_get_time();   /* P3 charges LOAD+: the E_WELD grace restarts */
 #if CONFIG_BMS_CORE_BENCH
             pc_bus_charged(&s_core, now_ms());
 #endif
