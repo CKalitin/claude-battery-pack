@@ -6,7 +6,7 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 
 **Never connect a board with a bench program (the console build) to real cells.** That program can switch the contactor on for up to 5 s, without charging the capacitors first, if the battery chip lost its power while USB stayed plugged in. Only the released pack program goes near a cell. <!-- src: bringup.md a3f7ae3a header; a firmware fix is being made, the rule stays -->
 
-**What can hurt you or the board.** Nothing here is above 15 V, so there is no shock risk. The iron, the hot air and three load resistors burn. The board dies from three mistakes: a plug pulled or pushed with power on, a plug in the wrong header, and + and − swapped on the supply. Of all plugs only the button, J208, may be moved live. <!-- src: lanes/pcb/bms/design/bringup.md intro -->
+**What can hurt you or the board.** Nothing here is above 15 V, so there is no shock risk. The iron and three load resistors burn. The board dies from three mistakes: a plug pulled or pushed with power on, a plug in the wrong header, and + and − swapped on the supply. Of all plugs only the button, J208, may be moved live. <!-- src: lanes/pcb/bms/design/bringup.md intro -->
 
 **How the BMS board lies in front of you.** Parts facing up, four whitish headers along the edge next to you: J202 on the left, then J204, then J203 and J205 side by side at the right end. J206, J207 and the USB-C socket are on the far edge. J208 and the flex connector J201 are on the left edge. The two fuses are at the right. "Left", "right", "near" and "far" mean this view. <!-- src: bms.kicad_pcb rev C1 positions; note J202, J204, J203, J205 = four headers near edge -->
 
@@ -29,7 +29,7 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 
 **How many you have.** Five BMS boards, five LED boards of which two came with their pixels fitted, five flexes. You use one board for the pack, one LED board and two flexes. The hand-fitted parts were bought for one BMS board and one LED board, plus a few spares named in each step. <!-- src: parts.csv; bms-loose.csv -->
 
-**Mark two BMS boards now**, with a pen on the USB socket's shell. **A** is the pack's board: every step below is done on it. **B** is for hot-air practice. The other three stay in their bags. <!-- src: bringup.md "Boards" -->
+**Mark two BMS boards now**, with a pen on the USB socket's shell. **A** is the pack's board: every step below is done on it. **B** is for practising the relay in 7.6. The other three stay in their bags. <!-- src: bringup.md "Boards" -->
 
 Until C02 arrives there is no approved way to power the board from the supply. ⚠️ Clipping onto the test pads would bypass fuse F201, so don't. <!-- src: bringup.md steps 1 and 6 use J203; asked pcb -->
 
@@ -220,44 +220,47 @@ The picture in 7.3a shows this corner, with the printed numbers and F1's two pad
 
 Work on a grounded mat with a wrist strap (not ordered yet). Q1101 and Q1102 withstand 2 kV of static at most. <!-- src: hand-fit-digikey notes; SZNUD3124 HBM 2 kV -->
 
-### 7.6 Relay K1101, by hot air, before anything else
-*README 0a · 45 min, practice included · live: nothing*
+### 7.6 Relay K1101, with the iron, before anything else
+*README 0a · 60 min, practice included ⚠️ (a guess) · live: 5 V from the supply on the loose relay, for a moment*
 
-**Why:** the relay's legs end under its body, only 0.40 mm of each pad shows, so an iron can't reach them. It goes first because hot air would melt the parts and headers around it. Without it the inverter always counts as "on", and the pack can never finish its precharge. <!-- src: bringup.md 0a -->
+**Why:** the relay's feet end level with the side of its body, and only 0.40 mm of each pad shows. A fine tip can stand on that strip and touch the end of the foot. The relay goes first, while there is still room for the iron around it. Without it the inverter always counts as "on", and the pack can never finish its precharge. ⚠️ The method was reviewed from the drawings. Nobody has tried it on a board yet, so practise first. <!-- src: inverter-remote.md "Fitting K1101 by hand"; bringup.md 0a; pcb 2743 -->
 
 **Have ready**
 - [BMS] ×1 BMS board rev C1 (PCBWay), the one marked A
 - [K1101] ×1 Relay KEMET EE2-5TNUH-L (DigiKey)
-- Board B and the second relay, for practice
+- Board B and a second relay, for practice. The third relay is the spare
 
-**Tools:** hot-air station with adjustable temperature and low airflow, that can heat the legs to between 220 and 240 °C (not ordered yet; a borrowed one is fine), thermocouple meter that reads to 250 °C (not ordered yet), flux pen, Kapton, tweezers, multimeter.
+**Tools:** iron at 350 °C with a 1 to 1.5 mm chisel tip, thin solder, desoldering wick, flux pen, isopropyl alcohol, tweezers, 10× magnifier, bench supply, two test clips, multimeter.
 
-1. **Practise first** on board B with the second relay: steps 2 to 9 below. You need the right air setting before you touch the good board.
-2. Find K1101's place: far side, left of the middle, ten pads in two rows of five. **Pin 1 is the far left pad.** <!-- pos.py: K1101 (60.0, 32.1), pin 1 (56.9, 38.4) -->
-3. Cover the small parts around it with Kapton.
-4. Tape the thermocouple tip to the board right beside the relay's legs. **The limits are for this spot, not for the number on the dial: 240 °C at most, and at most 70 s above 220 °C.** <!-- src: bringup.md 0a, KEMET -->
-5. Flux all ten pads. They already carry solder.
-6. Place the relay. Right way round: the relay has a **bar printed across one end**, the end with pins 1 and 12. That end points to the **far edge** of the board. <!-- src: KEMET R7002 p. 3 direction mark; bms.kicad_pcb pads 1 and 12 at y 126.7, far side --> Turned round it still fits, and both coils still read right, so **no meter reading catches it here**. Look twice, take a photo and compare it with the picture. <!-- 180 deg swaps pins 1/12 with 7/6: both coil readings unchanged -->
-7. Low airflow. Move the nozzle in circles over both rows until the relay sinks by itself.
-8. Nudge it lightly with the tweezers. If it swims back into place, all pads are wet.
-9. Take the air away. Don't touch it for a minute.
+⚠️ **No Kapton and nothing with silicone near this relay.** Silicone vapour can make its contacts fail, and most Kapton tape has silicone glue. <!-- src: KEMET EE2 p. 18, via pcb -->
 
-**Check:** count each row from pin 1: the left row toward you is 1, 3, 4, 5, 6; the right row toward you is 12, 10, 9, 8, 7. <!-- pos.py --> Then:
+1. **Practise first** on board B with the second relay: lines 2 to 9. Then pry that relay off and look at the feet and pads. **Pass:** solder has wetted the full length of every foot. If it hasn't, stop before board A and tell the pcb agent.
+2. **Set the loose relay to its rest state.** Supply 5 V, limit 100 mA. Touch + to pin 1 and − to pin 12 for a moment, then + to pin 6 and − to pin 7. It clicks each time. Finish with 6 and 7. Right way round matters: the coils have a polarity. <!-- 5 V / 178 ohm = 28 mA -->
+3. Find K1101's place: far side, left of the middle, ten pads in two rows of five. **Pin 1 is the far left pad.** <!-- pos.py: K1101 (60.0, 32.1), pin 1 (56.9, 38.4) -->
+4. The pads already carry solder. Take it off with wick until all ten are flat. Clean them, then flux them.
+5. Place the relay. It has a **bar printed across one end**, the end with pins 1 and 12. That end points to the **far edge** of the board. <!-- src: KEMET R7002 p. 3 direction mark; bms.kicad_pcb pads 1 and 12 at y 126.7, far side --> The same width of pad must show on both sides. Turned round, one foot on each side has no pad under it. **No coil reading catches a turned relay,** so look now, take a photo and compare it with the picture. <!-- 180 deg swaps pins 1/12 with 7/6: both coil readings unchanged -->
+6. Tack pin 1 and pin 7. Is it flat and centred? If not, heat the joint again and move the relay. Never bend a foot.
+7. Solder the other eight, changing sides each time, **pin 9 last**: it sits on the ground copper and heats slowest. Tip on the pad and the end of the foot, not on the plastic, then feed a little solder. **3 s at most for each.** If it hasn't flowed, let it cool and try again. <!-- 350 C and 3 s: KEMET's limit for the through-hole EC2, borrowed; none given for the EE2 -->
+8. Solder pin 1 and pin 7 once more.
+9. Let it cool. Clean with alcohol. No ultrasonic bath.
+
+**Check:** count each row from pin 1: the left row toward you is 1, 3, 4, 5, 6; the right row toward you is 12, 10, 9, 8, 7. <!-- pos.py --> **Put the probes on the pads, not on the feet.** Then a bad joint shows.
 
 | Check | Limit | Reading |
 |---|---|---|
-| Pin 1 to pin 12 (set coil) | 160 to 196 Ω | ____ |
-| Pin 6 to pin 7 (reset coil) | 160 to 196 Ω | ____ |
-| Pin 4 to each other pin except 5 | no short | ____ |
-| Pin 5 to each other pin except 4 | no short | ____ |
-| All ten legs | shiny fillet, body flat | ____ |
+| Pin 1 to pin 12 (set coil) | 160 to 196 Ω at 20 °C | ____ |
+| Pin 6 to pin 7 (reset coil) | 160 to 196 Ω at 20 °C | ____ |
+| Pin 3 to 4, and pin 9 to 10 | closed | ____ ____ |
+| Pin 4 to 5, and pin 8 to 9 | open | ____ ____ |
+| Pin 5 to 6, and pin 7 to 8 | no short | ____ ____ |
+| Pins 3, 4 and 5, each to +5V and to GND | no short | ____ |
+| Pins 7 and 12, each to GND | no short | ____ |
+| All ten feet, seen from the side under the magnifier | solder runs up the end of the foot; body flat | ____ |
 
 <!-- src: 178 ohm ± 10 %, bringup.md 0a -->
-**Do these checks now.** Once Q1101 and Q1102 are on, the coils can't be measured cleanly.
-**If it's wrong:** a coil reads open: flux that leg and heat again. Relay the wrong way round: heat until it lifts off freely, clean the pads, start again. Two relays were bought, so after practice you have none left unless the practice one survived.
-**Stop if:** the thermocouple passes 240 °C. The relay counts as damaged: measure both coils and use the other one.
-
-Pin 4 to pin 5 may read open or closed. The relay latches, and a knock in the post can flip it.
+**Do these checks now.** Once Q1101 and Q1102 are on, the coils can't be measured cleanly. **Pins 5 and 8 aren't proven yet:** in this state nothing runs through them. 7.34 does that.
+**If it's wrong:** a coil, or 3 to 4, or 9 to 10 reads open: flux those feet and heat them again. If both contact rows of the table read exactly the other way round, the relay has flipped, and the joints aren't the cause: a knock can do that. Relay turned round: tell the pcb agent before you take it off. You have one spare.
+**If the practice fails:** the other way is a borrowed hot-air station, at most 240 °C at the feet and at most 70 s above 220 °C. The heat gun can't do it: its temperature and airflow can't be controlled. <!-- src: inverter-remote.md -->
 
 ![K1101: pin 1 on the board and on the relay, with the ten pads numbered](fig/k1101_pin1.png)
 
@@ -756,7 +759,7 @@ Lines 1 to 3 are already done if you come from 7.23.
 2. C04 is already in J204. Take the tape off its two bare ends and clip the 12 Ω between them. Either way round: a resistor has no polarity.
 3. Clip the 91 Ω between C05's red and blue push-ons. Insulate the free white end. Plug C05 in J206.
 4. Bench bank: red to C02's orange ring, black to the black ring.
-5. Supply **12.8 V, limit 3 A**. On, wake. **A one-time look at relay K1101**, as it left the factory. Meter in ohms across J207, pin 1 to pin 2. Open or closed: ____. Touch TP501 to TP503 briefly: that is a reset. J207 reads the same: ____. You can see this state only now, because every self-test leaves the relay closed.
+5. Supply **12.8 V, limit 3 A**. On, wake. **A one-time look at relay K1101**, as 7.6 left it. Meter in ohms across J207, pin 1 to pin 2. Open or closed: ____. Touch TP501 to TP503 briefly: that is a reset. J207 reads the same: ____. You can see this state only now, because every self-test leaves the relay closed.
 6. USB in, console open, `bq id`, `bq ram`. Both again, because 7.23 ended in a shutdown. From here on don't reset the processor and don't close the console: after a restart it may refuse everything with `ALERT is low` ⚠️, and you'd have to switch off and start at line 5. <!-- sim_ok is lost on an ESP32 reset while the BQ keeps COV 3643 mV in RAM: bringup-fw.md to-do 3 -->
    **Does the 5 V gate supply come back by itself?** Meter on pin 5 of U802 (picture in 7.28) and TP304. `reg2 off`: about 0 V: ____. `bq cfgupdate`, measure again, 0 V or 5 V: ____. Then `reg2 on`. Either answer is fine; if it is 5 V, line 10 proves nothing: write that down. <!-- src: bench-checks.md 29, bringup.md 9a -->
 7. Meter on volts across the 12 Ω resistor. The orange ring is under 1 V: ____
@@ -953,6 +956,8 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 ### 7.31a Gate: how fast do the outputs drop after a crash?
 *bring-up step 15, first part · 90 min ⚠️ (a guess) · live: 12.8 V on C02, the simulator and one load resistor at a time · needs a scope*
 
+⚠️ **Don't do this step as written.** No oscilloscope will be used. A shorter version is being written: the output must go off by itself, without any timing. <!-- Chris 29 Dec, MB-56 -->
+
 **Why:** when the program crashes or hangs, the contactor has to open by itself. The firmware does that by dropping its outputs before it restarts. ⚠️ That has only been tested on a computer. Here you measure it, with resistors instead of the coils, before the real contactor is connected in 7.32. <!-- src: runtime-safety.md section 11; firmware agent, 24 Dec -->
 
 **Have ready**
@@ -992,6 +997,8 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 ### 7.32 Bring-up step 15: the real contactor and its kick
 *95 min ⚠️ · live: 12.8 V on C02, the simulator and the contactor's coil · needs a scope*
+
+⚠️ **Don't do this step as written.** No oscilloscope will be used. A shorter version is being written: the output must go off by itself, without any timing. <!-- Chris 29 Dec, MB-56 -->
 
 **Why:** when a coil is switched off it kicks. The transistor stands 100 V, and the clamp inside the contactor is only a listed value. Measure it once, before the board drives the contactor in the pack. <!-- src: bringup.md scope note; limit B+ + 80 V. ⚠️ 100 V rating of Q801/Q802 -->
 
@@ -1067,13 +1074,14 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 1. Supply back on C02 as before, 12.8 V, 500 mA. On, wake, `bq id`.
 2. Type `inv 1000`. That is 500 times on and off; it clicks for about a minute. Then **a second time**, for the 1000 cycles the design asks for. <!-- src: bringup.md step 17 -->
-3. Meter in ohms on J207, pin 1 to pin 2: closed. This is "inverter off".
+3. Meter in ohms on J207, pin 1 to pin 2: closed. This is "inverter off". Press lightly on the relay with a wooden stick: it stays closed, and the console still reports the inverter as off. This proves the relay's pins 5 and 8, which 7.6 couldn't. <!-- src: bringup.md 0a -->
 4. Touch TP501 to TP503 for a second. Measure again. Switch off for 10 s, wake, measure again.
 
 | Check | Limit | Reading |
 |---|---|---|
 | `inverter remote: 1000 pulses`, both runs | 0 mismatches, PASS | ____ ____ |
 | J207 after `inv` | under 1 Ω | ____ |
+| J207 and the console's inverter state, relay pressed lightly | unchanged | ____ |
 | After reset, and after power-off | unchanged | ____ ____ |
 
 <!-- src: bringup.md step 17; h_inv: off = SET = shorted -->
@@ -1340,6 +1348,8 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 ### 7.39a Gate: does the pack firmware open the outputs when it hangs?
 *after bring-up step 21a · 90 min ⚠️ (a guess) · live: 12.8 V on C02, the simulator, both load resistors and the bench bank · needs a scope*
+
+⚠️ **Don't do this step as written.** No oscilloscope will be used. A shorter version is being written: the output must go off by itself, without any timing. <!-- Chris 29 Dec, MB-56 -->
 
 **Why:** when the program hangs, only the processor's own watchdog can still switch the contactor and the charger relay off. 7.31a tested that with the bench program. This tests the program that runs in the pack. ⚠️ It has never run on hardware.
 

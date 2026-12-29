@@ -2,7 +2,7 @@
 
 **Ready to pay (24 Dec, 21:42):** nothing waits any more. The parts for home-made power leads stay in (ops, 24 Dec); ready-made leads can still be bought later.
 
-**Cart read back after a reload, 24 Dec 21:42 Vancouver: 64 lines, subtotal CAD 906.40, total CAD 1,013.16 with tax, shipping shown as free.** Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
+**Cart read back after a reload, 29 Dec, about 02:00 Vancouver: 64 lines, subtotal CAD 911.13, total CAD 1,018.46 with tax, shipping shown as free.** K1101 went from 2 to 3; on 24 Dec, 21:42 it was CAD 906.40 and 1,013.16. Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
 
 Added at 21:42 to the 61 lines of 16:35 (CAD 978.17):
 
@@ -40,7 +40,7 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 | F202 | SCHURTER Inc. 0001.2507 | 486-1768-ND | 3 | 1.5700 | 4.71 | 1 | in stock, 24 Dec | 2 A fuse (was 1) | 1 fitted + 2 spares |
 | Q1001, Q1002 | Diodes Incorporated DMN61D8L-7 | DMN61D8L-7DICT-ND | 4 | 1.2900 | 5.16 | 1 | in stock, 24 Dec | MOSFET | Cut tape, no reel fee. ⚠️ Low availability: could sell out before he pays |
 | Q1101, Q1102 | onsemi SZNUD3124LT1G | SZNUD3124LT1GOSCT-ND | 4 | 0.8200 | 3.28 | 1 | in stock, 24 Dec | Relay driver | Cut tape, no reel fee |
-| K1101 | KEMET EE2-5TNUH-L | 399-11020-1-ND | 2 | 4.7300 | 9.46 | 1 | in stock, 24 Dec | Signal relay | Cut tape, no reel fee |
+| K1101 | KEMET EE2-5TNUH-L | 399-11020-1-ND | 3 | 4.7300 | 14.19 | 1 | in stock, 29 Dec | Signal relay | Cut tape, no reel fee. Was 2; now pack, practice and spare (pcb 2743) |
 | R_BLEED | YAGEO RC2512FK-07100KL | 13-RC2512FK-07100KLCT-ND | 1 | 0.5900 | 0.59 | 1 | in stock, 24 Dec | 100 k bleed resistor | Cut tape, no reel fee |
 | LED F1 | Bel Fuse Inc. 0680H5000-05 | 5923-0680H5000-05CT-ND | 1 | 1.2300 | 1.23 | 1 | in stock, 24 Dec | LED board fuse | Cut tape, no reel fee |
 
