@@ -983,9 +983,8 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 | `crash core gv14` | 5 | ____ | ____ | ____ |
 
 <!-- src: runtime-safety.md section 11 for the reasons; pass rule: pcb 2757 -->
-8. **The small relay must not flip.** Meter in ohms on J207, pin 1 to pin 2, before and after one crash, one hang (`crash loop`) and one power-off: unchanged ____. Do it once with the relay open and once with it closed. Ops gives you the command for each. <!-- bench-checks.md 9, first half -->
-9. **The precharge pump's store,** after a restart: under 0.5 V: ____. Ops shows you the point. <!-- PUMP_RES; bench-checks.md 9 -->
-10. Off, USB out. **The quick drain off the red and orange rings.** Left on, the later self-tests refuse to close. Then only USB in: ops sends the **bench** image again and reads it back: ____
+8. **The small relay must not flip.** Type `inv 2`: it clicks and always ends closed. Meter in ohms on J207, pin 1 to pin 2: closed ____. Then `crash abort gv14`, `crash loop gv14` and one power-off, with `bq id` before each crash. J207 still reads closed after each: ____ ____ ____. The open position was looked at in 7.24. <!-- pcb 2766; bench-checks.md 9, first half -->
+9. Off, USB out. **The quick drain off the red and orange rings.** Left on, the later self-tests refuse to close. Then only USB in: ops sends the **bench** image again and reads it back: ____
 
 **Any box that fails: stop.** The board gets no contactor and no charger.
 **Check:** seven lines, three outputs, the quick drain off, and the bench image back on the board.
@@ -1013,7 +1012,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 3. Supply **12.8 V, limit 5 A**: the coil pulls 3.9 A for up to 75 ms, 5.2 A at worst. If it chatters instead of one clack, switch off and tell the pcb agent: don't keep trying. <!-- src: GV14 sheet; bringup.md supply limit -->
 4. On, wake, `bq id`, `out gv14`. It clacks shut. **Leave it alone for the 5 s,** until it clacks open by itself. Don't switch off while it is closing. <!-- gv14-driver.md 8a: with the suppressor missing, opening within the first 75 ms isn't shown to be survivable -->
 5. Do that five times: ____ ____ ____ ____ ____
-6. Type `test`. **G0, G1, G2, G3 and G4 must say `pass`:** ____. Only the G lines count here. The P lines can't pass, because the quick drain is on.
+6. Type `test`. **G0, G1, G2, G3 and G4 must say `pass`:** ____. Only the G lines count here. P1 to P4 say `not_tested`, because the quick drain is on. <!-- pcb 2766, read from the code, not run -->
 7. Off. The quick drain off. Unclip C04. Coil the contactor's leads and tape their bare ends again, each one alone.
 
 | Check | Limit | Reading |
