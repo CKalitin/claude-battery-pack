@@ -41,7 +41,7 @@ If the pack restarts with LOAD+ over 1 V, a close is refused until it is under 1
 - **Waiting times in the firmware** (contacts, charger relay, REG2, GPO): firmware makes them long enough from the makers' numbers.
 - **Step 5 (USB):** meter on 3V3 after each plug-in. The peak isn't measured (simulated 5.17 V against 6 V).
 - **Step 14 (precharge):** peak current = B+ / R911: measure R911 with the meter (10 ohm). The console prints the LOAD+ curve.
-- **Step 17 and bench check 9 (relay K1101):** the relay latches, so a stray pulse long enough to matter flips it: set it each way, reset and power-cycle the board, and check with the meter on J207 that it hasn't changed.
+- **Step 17 and bench check 9 (relay K1101):** the relay latches, so a stray pulse long enough to matter flips it. Look with the meter on J207 before and after an ESP32 reset, in both positions: **reset (J207 open)** only in 9a before the first self-test, as 0a left it, because every self-test and `inv` end in set; **set (J207 closed)** in step 17, there also after a power cycle.
 - **Pump delay (16d):** covered by 16c (a) passing at both 0.5 and 4.7 mF.
 
 | # | Do | Pass | If not |
