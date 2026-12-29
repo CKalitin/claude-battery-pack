@@ -6,7 +6,7 @@ Tools: current-limited supply, DMM, oscilloscope (steps 15 and 21b, see below), 
 
 **Boards:** 5 came assembled. Mark one **A, the pack board**: every step below is done on it. Mark one **B, practice and destructive test**: hot-air practice, then bench check I3 last (it kills the board; solder wires to its pads). The hand-fitted parts on order are for one board, plus a second K1101.
 
-**Supply limit:** 50 mA for step 1; 500 mA for 6 to 12, but 2 A whenever the 12 Ω load is switched on; 3 A for 9a, 13, 14 and 21b (precharge peak 1.4 A); 6 A for step 15 with the real GV14 (3.9 A pull-in, 5.2 A worst case).
+**Supply limit:** 50 mA for step 1; 500 mA for 6 to 12, but 2 A whenever the 12 Ω load is switched on; 3 A for 9a, 13, 14 and 21b (precharge peak 1.4 A); 5 A, the most Chris's supply gives, for step 15 with the real GV14 (3.9 A pull-in at 12 V, so about 4.2 A at 12.8 V on the bench; 5.2 A needs 14.6 V and −10 °C).
 
 **Bench bank (9a, 13, 14, 21b):** 4.7 mF, 25 V or more, from LOAD+ (J203 pin 4) to GND, with **five 1 kΩ in series (5 kΩ)** across it. Not one 1 kΩ: it drains the bank so fast that boot check P3 fails on a good board. Watch the polarity.
 
