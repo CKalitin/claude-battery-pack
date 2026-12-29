@@ -1337,7 +1337,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 - The 12 Ω on C04 and the 91 Ω on C05 (from 7.24), instead of the contactor and the relay
 - The bench bank with **one end of its five-resistor chain unsoldered**, and the quick drain (from 7.23a). With the chain on, the output falls too fast and the firmware opens for that reason, before the hang comes. <!-- calc: 4.7 mF x 5 k: 1.0 V lost in 1.9 s, X1b limit PC_PRE_DONE_GAP_MV 1000. With R_BLEED 100 k only: 0.05 V in 2 s. Confirmed by the firmware agent (2023) and bringup.md 21b (5) -->
 
-- [LED14] ×2 The 14 V LEDs, one from 7.31a
+- [LED14] ×1 A second 14 V LED, besides the one from 7.31a
 
 **Tools:** multimeter, four test clips, phone that films.
 
