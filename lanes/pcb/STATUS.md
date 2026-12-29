@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo with seven parts and games is live (led_demo7, 28 Dec 17:56, service led-board kept by ops); waiting for what Chris reports from playing. Open: brightness goes back to 100 % at each restart; heat in long runs at 300 % not checked
+Current task: LED board demo: Firefly (one-button game) done, with ops to flash (led_demo8) and update the page; then what Chris reports from playing. Open: brightness goes back to 100 % at each restart; heat in long runs at 300 % not checked
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

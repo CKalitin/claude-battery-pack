@@ -94,7 +94,7 @@ static void runnerTick(uint32_t now) {
   if (res == 1) { ruDead = 1100 / TICK; me.vy = me.y > 34 * U ? 0 : -200; } else if (res == 2) ruWin = 2600 / TICK;
 }
 static void runnerDraw(uint32_t now) {
-  static const C TC[9] = {{0, 0, 0}, {22, 7, 0}, {30, 8, 2}, {52, 30, 0}, {10, 6, 3}, {0, 30, 3}, {16, 13, 11}, {55, 34, 0}, {14, 14, 16}};
+  static const C TC[9] = {{0, 0, 0}, {22, 7, 0}, {30, 8, 2}, {52, 30, 0}, {10, 6, 3}, {4, 20, 34}, {16, 13, 11}, {55, 34, 0}, {14, 14, 16}};
   if (ruEnd) { clr(); num(scoreA, 26, (ruEnd * TICK / 300) & 1 ? C{50, 8, 0} : C{40, 40, 40}); return; }
   for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) fb[y][x] = {0, 1, 5};
   for (int x = 0; x < W; x++) { const int s = (x + cam / 3) % 17, h = (x + cam / 2) % 26; if (s < 7) fb[3][x] = {8, 8, 10}; if (s > 0 && s < 5) fb[2][x] = {8, 8, 10};      // clouds and hills, slower than the ground
@@ -103,7 +103,7 @@ static void runnerDraw(uint32_t now) {
       if (t == SOIL && r == FLOOR) q = {4, 20, 0}; else if (t == SOIL && (c + r) & 1) q = {14, 4, 0};
       if (t == BRICK && c & 1) q = {20, 5, 1};
       if (t == PRIZE && (now / 180) % 4 == 0) q = {60, 50, 16};
-      if (t == PIPE && tile(c, r - 1) != PIPE) q = {8, 46, 8};
+      if (t == PIPE && tile(c, r - 1) != PIPE) q = {24, 44, 56};
       if (t == COIN && ((now / 120) + c) % 5 == 0) q = {60, 56, 30};
       fb[r][x] = q; }
     if (c == FLAG) { for (int r = 21; r < FLOOR; r++) fb[r][x] = {24, 24, 24}; }
@@ -111,7 +111,8 @@ static void runnerDraw(uint32_t now) {
   for (int i = 0; i < nEn; i++) if (en[i].st) { const int x = (en[i].x + U / 2 >> 8) - cam, y = en[i].y >> 8; const bool a = (now / 200) & 1;
     if (en[i].st == 1) { dot(x, y, {44, 0, 30}); dot(x + 1, y, {44, 0, 30}); dot(x, y + 1, a ? C{44, 30, 24} : C{8, 0, 5}); dot(x + 1, y + 1, a ? C{8, 0, 5} : C{44, 30, 24}); } else { dot(x, y + 1, {20, 0, 14}); dot(x + 1, y + 1, {20, 0, 14}); } }
   if (!(ruWin && me.x >> 8 >= LONG - 5)) { const int x = (me.x + U / 2 >> 8) - cam, y = (me.y + U / 2) >> 8, f = me.left ? 0 : 1; const bool s = me.ground && me.vx && (ruStep / 4) & 1;
-    dot(x, y, {60, 0, 0}); dot(x + 1, y, {60, 0, 0}); dot(x + f, y + 1, {60, 36, 18}); dot(x + 1 - f, y + 1, {40, 4, 0}); dot(x, y + 2, s ? C{0, 4, 16} : C{0, 14, 60}); dot(x + 1, y + 2, {0, 14, 60}); }
+    dot(x + f, y, {0, 44, 60}); dot(x + 1 - f, y, {50, 50, 50}); dot(x + f, y + 1, {64, 22, 0}); dot(x + 1 - f, y + 1, {30, 30, 34});   // an astronaut: visor, helmet, orange suit, pack
+     dot(x, y + 2, s ? C{16, 5, 0} : C{64, 22, 0}); dot(x + 1, y + 2, {64, 22, 0}); }
   for (int i = 0; i < ruLives; i++) dot(1 + 2 * i, 0, {50, 0, 0});
   if (ruShow) num(ruLevel, 4, {50, 50, 50});
 }

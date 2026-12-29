@@ -62,6 +62,15 @@ int main(int, char **a) {
     runnerDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l;
     if (i < 6000 && i % 240 == 100) out(f, false, 0); }
   printf("Runner, 60 min by itself: %ld levels finished, reached %d, died %ld times, at most %d times in one place, stuck %ld\n", levels, far, died, worst, stuck);
+  for (int who = 0; who < 3; who++) { fingerOn[0] = false; scoreB = 0; fireflyNew(); int ends = 0; long sum = 0; uint32_t due = 0; bool armed = false;      // by itself; then a person who reacts 0.1 and 0.2 s late
+    for (int i = 0; i < 40 * 60 * 20; i++, ms += TICK) {
+      if (who) { const Gate *n = nullptr; for (auto &g : gt) if (g.x + GW > FX - 1 && (!n || g.x < n->x)) n = &g;
+        if (!armed && (ffEnd ? ffEnd < 20 : !ffGo || (fy > n->mid + 1.2f && fv > -0.1f))) armed = true, due = ms + 100 * who;
+        if (armed && ms >= due) { act(true, ms); act(false, ms); armed = false; } }
+      const int e = ffEnd, sc = scoreA; fireflyTick(ms); if (ffEnd && !e) ends++, sum += sc;
+      fireflyDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l;
+      if (!who && i < 6000 && i % 600 == 100) out(f, false, 0); }
+    printf("Firefly, 20 min, %s: %d flights ended, mean %.0f, best %d\n", who ? who == 1 ? "0.1 s late" : "0.2 s late" : "by itself", ends, ends ? (double)sum / ends : 0, scoreB); }
   fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };
