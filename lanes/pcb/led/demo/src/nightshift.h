@@ -4,7 +4,7 @@
 enum { FLOOR_, DRONE, COOL, LASER };
 struct Lane { uint8_t type, block, w, period; int v, off; };                                // block: pillars, one bit a column
 static const int NL = 32, CELL = 3 * 256, HOP = 4;
-static Lane ln[NL]; static int nsMade, nsLeft, nsKind, nsOpen, nsT, nsLane, nsX, nsFrom, nsFromX, nsHop, nsEnd, nsBump, nsBumpD, nsBumpN, nsBumpC; static bool nsGo; static float nsCam, nsCreep;
+static Lane ln[NL]; static int nsMade, nsLeft, nsKind, nsOpen, nsT, nsLane, nsX, nsFrom, nsFromX, nsHop, nsEnd, nsBump, nsBumpD, nsBumpN, nsBumpC, nsTick; static bool nsGo, nsMine; static float nsCam, nsCreep;
 static volatile int hop1 = -1, hop2 = -1;
 static inline void hopKey(int d, uint32_t now) { if (hop1 < 0) hop1 = d; else hop2 = d; finger(0, 500, now); }
 static Lane &lane(int n) { return ln[n & (NL - 1)]; }
@@ -36,7 +36,7 @@ static bool target(int n, int x, int d, int &tn, int &tx) {                     
   return true;
 }
 static void nightNew() {
-  scoreA = nsMade = nsLeft = nsKind = nsT = nsLane = nsHop = nsEnd = nsBump = 0; nsOpen = 3; nsX = nsFromX = 3 * CELL; nsFrom = 0; nsGo = false; nsCam = -2; nsCreep = 0; hop1 = -1; hop2 = -1;
+  scoreA = nsMade = nsLeft = nsKind = nsT = nsLane = nsHop = nsEnd = nsBump = nsTick = 0; nsOpen = 3; nsX = nsFromX = 3 * CELL; nsFrom = 0; nsGo = false; nsCam = -2; nsCreep = 0; hop1 = -1; hop2 = -1;
   for (int i = 0; i < 16; i++) laneMake();
 }
 static int nsThink() {                                 // tries all ways for 16 hops ahead and takes the one that is furthest up for the longest; -1 = wait
@@ -58,7 +58,10 @@ static int nsThink() {                                 // tries all ways for 16 
 }
 static void nightTick(uint32_t now) {
   if (fingerOn[0] && now - fingerT[0] > 6000) fingerOn[0] = false;
-  const bool human = fingerOn[0];
+  // A game belongs to one player from start to end: the first key starts a new one, and the board only plays again once that is over.
+  if (!nsMine && hop1 >= 0) { nightNew(); nsMine = true; return; }
+  if (nsMine && !nsGo && !fingerOn[0]) nsMine = false;
+  const bool human = nsMine;
   if (nsEnd) { if (nsEnd > 1000 / TICK) { hop1 = -1; hop2 = -1; } if (--nsEnd == 0 || hop1 >= 0) nightNew(); return; }
   nsT++; const Lane &on = lane(nsLane);
   if (on.type == COOL && (!nsHop || nsFrom == nsLane)) nsX += on.v, nsFromX += on.v;         // the platform carries it
@@ -70,24 +73,31 @@ static void nightTick(uint32_t now) {
     else if (d >= 0) nsBump = 12, nsBumpD = d, nsBumpN = n, nsBumpC = x < 0 ? -1 : (x + CELL / 2) / CELL;                      // blocked: show by what
   }
   if (nsBump) nsBump--;
+  if (nsTick) nsTick--;
   while (nsMade < nsLane + 16) laneMake();
-  if (!nsHop && nsLane > scoreA) { scoreA = nsLane; nsCreep = nsCreep > 3 ? nsCreep - 3 : 0; if (human && scoreA > scoreB) scoreB = scoreA; }
+  if (!nsHop && nsLane > scoreA) { scoreA = nsLane; nsTick = 8; nsCreep = nsCreep > 3 ? nsCreep - 3 : 0; if (human && scoreA > scoreB) scoreB = scoreA; }
   const bool half = nsHop > HOP / 2; const float goal = 3 * nsLane - 2 + nsCreep;          // the robot's lane and the next one stay below the board's gaps
   nsCam += (goal - nsCam) * 0.35f; if (nsGo) nsCreep += 0.008f;              // the view creeps on, so waiting for ever is no way out
   if (hurt(half ? nsFrom : nsLane, half ? nsFromX : nsX, nsT, 200) || (!nsHop && wet(nsLane, nsX, nsT, 0)) || nsCreep > 4) nsEnd = 2600 / TICK;
 }
+static void nightScore(int v, C c) {                   // the small figures stretched to 6 x 10, in rows 0 to 9; from 1000 on 3 x 10, so that five fit. Lowest stroke 3 rows thick, as row 9 has gaps
+  static const uint8_t R[10] = {0, 0, 1, 1, 2, 3, 3, 4, 4, 4};
+  int n = 1; for (int q = v; q > 9; q /= 10) n++; const int w = n > 3 ? 1 : 2, step = 3 * w + 1, x0 = (W + 1 - step * n) / 2;
+  for (int k = n - 1; k >= 0; k--, v /= 10) for (int r = 0; r < 10; r++) for (int i = 0; i < 3 * w; i++) if (FONT[v % 10][R[r]] >> (2 - i / w) & 1) dot(x0 + step * k + i, r, c);
+}
 static void nightDraw(uint32_t now) {
   const int cam = (int)floorf(nsCam); clr();
-  for (int y = 0; y < H; y++) { const int up = H - 1 - y + cam, n = up < 0 ? -1 : up / 3, r = up - 3 * n; if (n < 0 || n >= nsMade || n < nsMade - NL) continue; const Lane &l = lane(n);      // r: 0 lowest row of the lane
+  for (int y = 11; y < H; y++) { const int up = H - 1 - y + cam, n = up < 0 ? -1 : up / 3, r = up - 3 * n; if (n < 0 || n >= nsMade || n < nsMade - NL) continue; const Lane &l = lane(n);      // r: 0 lowest row of the lane
     for (int x = 0; x < W; x++) { C c = {0, 0, 0};
-      if (l.type == FLOOR_) { c = (x / 3 + n) & 1 ? C{1, 2, 2} : C{2, 2, 2}; if (l.block >> (x / 3) & 1) c = nsBump && n == nsBumpN && x / 3 == nsBumpC ? C{70, 60, 70} : r == 2 ? C{46, 14, 64} : C{30, 6, 44}; }
+      if (l.type == FLOOR_) { c = (x / 3 + n) & 1 ? C{0, 1, 1} : C{1, 1, 1}; if (l.block >> (x / 3) & 1) c = nsBump && n == nsBumpN && x / 3 == nsBumpC ? C{110, 110, 110} : r == 2 ? C{72, 6, 120} : C{48, 0, 84}; }
       else if (l.type == DRONE) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) { const bool nose = l.v > 0 ? q == l.w - 1 : q == 0; c = nose ? C{60, 56, 30} : r == 1 ? C{50, 6, 0} : C{30, 2, 8}; } else if (r == 0 && x % 4 == 0) c = {5, 4, 0}; }
-      else if (l.type == COOL) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) c = q == 0 || q == l.w - 1 ? C{12, 7, 1} : C{26, 15, 2}; else c = (x * 5 + r * 3 + now / 220) % 7 == 0 ? C{0, 18, 26} : C{0, 5, 14}; }
-      else { const int s = laser(l, nsT); c = (x + r) & 1 ? C{3, 2, 3} : C{1, 1, 2}; if (x == 0 || x == W - 1) c = s ? C{50, 0, 10} : C{0, 24, 4}; else if (r == 1 && s == 2) c = {70, 0, 24}; else if (r == 1 && s == 1 && (now / 90) & 1 && x % 2 == 0) c = {24, 0, 6}; else if (s == 2) c = {12, 0, 4}; }
+      else if (l.type == COOL) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) c = q == 0 || q == l.w - 1 ? C{12, 7, 1} : C{26, 15, 2}; else c = (x * 5 + r * 3 + now / 220) % 7 == 0 ? C{0, 12, 18} : C{0, 3, 10}; }
+      else { const int s = laser(l, nsT); c = (x + r) & 1 ? C{1, 1, 1} : C{0, 0, 1}; if (x == 0 || x == W - 1) c = s ? C{50, 0, 10} : C{0, 24, 4}; else if (r == 1 && s == 2) c = {70, 0, 24}; else if (r == 1 && s == 1 && (now / 90) & 1 && x % 2 == 0) c = {24, 0, 6}; else if (s == 2) c = {12, 0, 4}; }
       fb[y][x] = c; } }
+  const uint8_t s = nsEnd ? (nsEnd * TICK / 300) & 1 ? 50 : 16 : 30 + 4 * nsTick; nightScore(scoreA, {s, s, s});     // flares up at every new lane, blinks when it is over
   const float f = nsHop ? 1 - (float)nsHop / HOP : 1; const float px = (nsFromX + (nsX - nsFromX) * f) / 256, pl = 3 * (nsFrom + (nsLane - nsFrom) * f) + (nsHop ? 1 : 0);
   const int nudge = nsBump > 8 && !nsHop, x = (int)lroundf(px) + (nudge ? (nsBumpD == 3) - (nsBumpD == 1) : 0), y = H - 1 - (int)lroundf(pl) + cam - (nudge ? (nsBumpD == 0) - (nsBumpD == 2) : 0);
-  if (nsEnd) { const float t = 1 - nsEnd * TICK / 2600.0f; if (t < 0.35f) boom(x + 1, y - 1, t / 0.35f); if (t > 0.2f) { for (int r = 25; r < 32; r++) for (int i = 3; i < 18; i++) fb[r][i] = {0, 0, 0}; num(scoreA, 26, {50, 50, 50}); } return; }
+  if (nsEnd) { const float t = 1 - nsEnd * TICK / 2600.0f; if (t < 0.35f) boom(x + 1, y - 1, t / 0.35f); return; }
   for (int i = 0; i < 3; i++) { dot(x + i, y - 1, i == 1 ? C{0, 50, 64} : C{54, 54, 54}); dot(x + i, y, i == 1 ? C{20, 20, 22} : C{54, 54, 54}); }
   dot(x + 1, y - 2, (now / 300) & 1 ? C{20, 70, 0} : C{8, 30, 0}); dot(x, y - 2, {0, 0, 0}); dot(x + 2, y - 2, {0, 0, 0});
 }
