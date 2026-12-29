@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: Night Shift (led_demo9) and the self-playing Battle (led_demo10) are with ops to flash; both pass simulation and the page test, neither confirmed on the real board yet
+Current task: LED board demo: led_demo12 is with ops to flash (Battle redrawn for the coarse screen, Night Shift platforms that always line up; both asked for by Chris on 28 Dec about 18:12); waiting for how they look on the board
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
