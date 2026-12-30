@@ -1,6 +1,8 @@
 # Claude battery pack
 **Goal, in Chris's words:** "Claude make me a 1 kWh battery pack. It must be beautiful." Claude designs the whole pack end to end (electrical, mechanical, firmware, every PCB), to show Claude can do hardware design, built in public.
 
+The front LED board and the cell-sense flex were made by [NextPCB](https://www.nextpcb.com), which sponsored them.
+
 **Current answer (19 Dec 2026):** v17, option D. The CAD is complete, and parts are being ordered. Everything above the cells fits inside the cells' footprint. It's on the project page as a live 3D model: https://projects.ckalitin.com/p/battery/3d.
 
 ![v17 hero](versions/v17-option-d/renders/v17b_01_hero.jpg)
