@@ -1,5 +1,5 @@
 # routes adopted, short leads that touch them rerouted, then the fast checks (seconds each)
-cd /home/claude/agents/main-battery/cad; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; P="$HOME/.venvs/cad/bin/python -W ignore"; S=/tmp/claude-1001/s/865490562701/scratchpad
+cd /home/claude/agents/main-battery/cad; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; P="$HOME/.venvs/cad/bin/python -W ignore"; S=$HOME/battery-scratch-keep/2026-12
 cp -n harness17_paths.json $S/paths_before_swap.json; cp $S/arcs_E3.json harness17_arcs.json
 $P $S/parts2.py > $S/parts2.txt 2>&1; grep -c valid $S/parts2.txt
 for k in "" _k _cu; do $P $S/sdf.py "$k" & done; wait
