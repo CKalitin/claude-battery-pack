@@ -42,7 +42,7 @@ This plan takes the pack from closed parcels to its first full charge and discha
 
 ### First power waits for three things
 
-1. **The control board.** It ships about 8 January and should arrive about 11 January. ⚠️
+1. **The control board.** PCBWay has built the first one and finishes the rest after our OK. It was due to ship about 8 January. That will be later now, and there is no new date yet. ⚠️ <!-- src: pcb 3211, PCB-40, 2 Jan 2027 -->
 2. **A released pack image** of the firmware. There is none yet. The images marked "bench only" never drive the contactor in the pack. ⚠️
 3. **That image flashed, read back and compared,** on the bench, with no cells near (section 7).
 
