@@ -1,10 +1,11 @@
 # pcb status
 
 Current task: checking PCBWay's photos of the first assembled BMS board (2 Jan); they wait for an answer before finishing the rest
-Blockers: BMS ships only after Chris approves the reply to PCBWay (they reopen Sun 3 Jan 18:00 Vancouver)
-Next step: independent review of the photos, then an issue for Chris with the reply draft; games, PCB-22 and LED board 2 after that
+Blockers: PCB-40: Chris approves the reply to PCBWay (they reopen Sun 3 Jan 18:00 Vancouver); the BMS ships after that, date recalculated
+Next step: when Chris answers PCB-40, send the reply in the same mail thread (draft: ~/private-info/battery/pcb/eq-bms-20270103/reply-draft.txt), then check the close-ups before shipping
 
-Last result: own check of the photos: no reversed or missing part found; two zeners and a scratch need a closer look
+Last result: first BMS board, photos: all 169 parts present, none seen reversed (own check and independent review); D802, D1002, U1201 unreadable, scratch by F202, R911 half soldered
+Idle-ok: waiting on Chris (PCB-40) and PCBWay
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).

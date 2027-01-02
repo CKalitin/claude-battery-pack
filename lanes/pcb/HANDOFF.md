@@ -3,7 +3,7 @@
 **Goal:** the pack's PCBs (BMS, front LED board, flex sense harness), plus their vendor orders and quotes. Chris's words: `decisions.md`.
 
 ## Where things stand
-- **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan.
+- **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20). 2 Jan: first board photographed and checked, PCBWay waits for the reply in PCB-40 (draft and photos in `~/private-info/battery/pcb/eq-bms-20270103/`; send only on Chris's OK). Was due to ship about 8 Jan, date recalculated from the answer.
 - **LED board and flex: arrived 28 Dec** (order-4: 5 flex, 3 bare LED, 2 assembled LED; count not confirmed, PCB-22). Board 1 passed 28 Dec (`led/test/`); assembled board 2 not powered yet. Demo and games: `led/demo/`, page http://ckalitin-server:8137, ESP32-C6 on the server's USB. `ops` flashes and runs service led-board: send files with sha256, firmware and page together.
 - **Cables:** agent `harness` owns them since 24 Dec: `cables/`, `reports/home-build-buy-list.md`, PCB-30, cable and sponsorship mail. Don't edit those files.
 - **Hand-solder parts:** `sourcing/hand-fit-digikey.md` (MB-28). SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
