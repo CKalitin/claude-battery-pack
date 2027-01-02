@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: bring-up rewritten without an oscilloscope (Chris, MB-56, 29 Dec); relay K1101 is fitted with an iron; led_demo18 is live
-Blockers: BMS from PCBWay about 8 Jan
-Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
+Current task: checking PCBWay's photos of the first assembled BMS board (2 Jan); they wait for an answer before finishing the rest
+Blockers: BMS ships only after Chris approves the reply to PCBWay (they reopen Sun 3 Jan 18:00 Vancouver)
+Next step: independent review of the photos, then an issue for Chris with the reply draft; games, PCB-22 and LED board 2 after that
 
-Last result: GV14 kick checked on paper: fine up to about 85 V of suppressor voltage (listed 55 V); LED board REV C works, 28 Dec
-Idle-ok: waiting on vendors (PCB-22) and the boards
+Last result: own check of the photos: no reversed or missing part found; two zeners and a scratch need a closer look
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
